@@ -1,0 +1,40 @@
+{
+  "name": "history-pov-longform-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "16:9 Widescreen Long-Form Historical What-If POV studio: stylized 2D card characters in textured PBR Three.js 3D worlds rendered with Remotion.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "fetch-assets": "node scripts/fetch_assets.mjs",
+    "studio": "remotion studio examples/pirate_ship/index.ts",
+    "still": "remotion still examples/pirate_ship/index.ts PirateShip out/test.png --frame=120 --scale=0.5 --gl=angle --timeout=120000",
+    "render:test": "remotion render examples/pirate_ship/index.ts PirateShip out/test.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
+    "render:clean": "remotion render examples/pirate_ship/index.ts PirateShipNoCaptions out/clean.mp4 --scale=0.5 --gl=angle --concurrency=2 --timeout=120000",
+    "render": "remotion render examples/pirate_ship/index.ts PirateShip out/pirate_ship.mp4 --gl=angle --concurrency=2 --timeout=120000",
+    "check": "esbuild examples/pirate_ship/checks.ts --bundle --platform=node --outfile=out/checks.cjs --log-level=error && node out/checks.cjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "studio:ep01": "remotion studio episodes/ep01_titanic/index.ts",
+    "still:ep01": "remotion still episodes/ep01_titanic/index.ts TitanicInfiniteIQNoCap out/ep01_still.png --frame=150 --scale=0.5 --gl=angle --timeout=120000",
+    "render:ep01:test": "remotion render episodes/ep01_titanic/index.ts TitanicInfiniteIQNoCap out/ep01_cost.mp4 --scale=0.5 --frames=0-9 --gl=angle --concurrency=2 --timeout=120000",
+    "check:ep01": "esbuild episodes/ep01_titanic/checks.ts --bundle --platform=node --outfile=out/checks_ep01.cjs --log-level=error && node out/checks_ep01.cjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.17.10",
+    "@remotion/bundler": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "@remotion/three": "4.0.539",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.539",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/three": "0.169.0",
+    "esbuild": "0.28.1",
+    "typescript": "7.0.2"
+  }
+}

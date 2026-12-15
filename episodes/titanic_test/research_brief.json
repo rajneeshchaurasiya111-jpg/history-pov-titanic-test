@@ -1,0 +1,74 @@
+{
+  "episode_id": "titanic_test",
+  "title": "RMS Titanic Act 1A/1B Test — Infinite IQ Visual Production Bible Test",
+  "format": {
+    "aspect": "16:9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "total_frames": 2250,
+    "duration_sec": 75.0,
+    "spoken_words": 228
+  },
+  "historical_sources": {
+    "titanic_dimensions_and_boilers": [
+      "RMS Titanic General Arrangement Plans (Harland & Wolff, 1911) — 882 ft 9 in length, 16 watertight compartments formed by 15 transverse bulkheads.",
+      "British Wreck Commissioner's Inquiry (1912) — 29 coal-fired Scotch marine boilers (24 double-ended, 5 single-ended) housed across Boiler Rooms 1 through 6."
+    ],
+    "steerage_g_deck_cabin": [
+      "Encyclopedia Titanica — Third-class cabins on G-Deck and F-Deck featured painted white/cream tongue-and-groove or riveted steel bulkheads, enamel washbasins, and stacked iron-and-wood berths with coarse wool blankets.",
+      "National Museums Northern Ireland (Titanic Belfast archive) — Third-class berths were compact 2- or 4-berth rooms near the hull plating and overhead service steam pipes."
+    ],
+    "wardrobe_1912_third_class": [
+      "Victoria and Albert Museum (Edwardian Working-Class Dress) — Men and older youths wore heavy charcoal/grey herringbone wool coats, corduroy trousers, collarless cotton shirts, and lace-up leather boots; no starched silk collars.",
+      "Ellis Island Oral History & Photo Archive (1910-1914) — Eight-year-old immigrant boys wore oversized hand-me-down knit sweaters with rolled cuffs, tweed flat-caps, patched wool shorts, thick knit stockings, and scuffed boots."
+    ]
+  },
+  "cast_specs": {
+    "protagonist": {
+      "age": 19,
+      "social_class": "Third-Class Steerage (1912)",
+      "size_scale": 1.0,
+      "palette": {
+        "coat": "#3D424D",
+        "coat_damp_shoulder": "#262B35",
+        "shirt": "#E0D7C5",
+        "trousers": "#3A2D24",
+        "boots": "#261B15",
+        "hair": "#2E221D",
+        "iq_glint": "#00E5FF"
+      },
+      "props": ["crooked_notched_brass_coin", "rusted_12in_iron_wrench"],
+      "expressions": ["shockO", "disoriented", "observant", "focus", "coinIntrigue", "iqScan"]
+    },
+    "tommy": {
+      "age": 8,
+      "social_class": "Third-Class Immigrant Child (1912)",
+      "size_scale": 0.72,
+      "palette": {
+        "sweater": "#33486B",
+        "sweater_patch": "#4D5F7D",
+        "cap_tweed": "#5C4332",
+        "shorts": "#3B342E",
+        "stockings": "#5E554B",
+        "boots": "#281D16",
+        "hair": "#4A3426"
+      },
+      "props": ["hand_carved_wooden_toy_boat_with_wheels"],
+      "expressions": ["timidWhisper", "shyHopeful", "wideAwake", "shivering", "aweToy", "blinkMid"]
+    }
+  },
+  "lighting_specs": {
+    "museum": { "key_k": 5600, "accent_k": 3200, "rim_k": 7500, "shadow_hex": "#1B2438" },
+    "boiler": { "key_k": 2100, "rim_k": 4800, "shadow_hex": "#2A1815" },
+    "cabin": { "key_k": 2400, "match_k": 2000, "porthole_rim_k": 7500, "shadow_hex": "#242838" },
+    "cutaway": { "key_k": 6500, "hologram_hex": "#00E5FF", "danger_hex": "#FF3838", "shadow_hex": "#0E1A30" }
+  },
+  "hero_props": [
+    "museum_vitrine_and_rusted_pocket_watch",
+    "g_deck_washbasin_and_apr14_1912_brass_plate",
+    "hand_carved_wheeled_wooden_toy_boat",
+    "crooked_notched_brass_coin",
+    "titanic_16_compartment_blueprint_cutaway"
+  ]
+}

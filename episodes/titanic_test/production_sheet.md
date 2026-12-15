@@ -1,0 +1,20 @@
+# Production Sheet: RMS Titanic Act 1A/1B Test (16:9, 75.0 s, 2250 f @ 30 fps)
+
+| Beat | Frames | Time (s) | Dur (f) | Set | Shot & Framing | Key Action / Script Line | Hero Asset / Lighting |
+|---|---|---|---|---|---|---|---|
+| B01 | 0–129 | 0.0–4.3 | 130 | Museum | Macro ECU orbit-out | *"You are nineteen years old, your lungs are burning from coal dust,"* | Glass vitrine, rusted pocket watch stopped at 2:20, `3200K` spot vs `7500K` blue rim |
+| B02 | 130–259 | 4.3–8.6 | 130 | Cutaway | Dutch tilt `-12°`, urgent pull-back | *"...and in thirty-seven minutes, the biggest ship on Earth is going to snap in half."* | 16-comp Titanic hull cutaway, crimson fracture glow, iceberg graze silhouette |
+| B03 | 260–409 | 8.7–13.6 | 150 | Museum | Medium parallax past vitrine edge | *"You don't remember falling asleep. One second you were standing inside a quiet museum..."* | Protagonist standing before lit museum case, veined dark marble reflections |
+| B04 | 410–539 | 13.7–18.0 | 130 | Boiler | Low-angle push down grate corridor | *"The next second, the wooden bunk beneath your back began humming with the roar of twenty-nine coal-fired boilers."* | 29 glowing Scotch boiler fireboxes (`2100K`), overhead steam mains, embers, pressure gauges |
+| B05 | 540–699 | 18.0–23.3 | 160 | Cabin | High-to-low dolly-out onto boots | *"You look down at your rough wool trousers, your scuffed leather boots, and the narrow third-class cabin swaying gently in the dark."* | Protagonist on lower bunk shock look-down, damp wool coat, lantern `2400K` + porthole `7500K` |
+| B06 | 700–829 | 23.3–27.6 | 130 | Cabin | Wide 16:9 reveal past steam pipes | *"You are in the lower decks of the RMS Titanic."* | Full riveted peeling-cream G-deck cabin, bunks, striped blankets, gentle sway |
+| B07 | 830–969 | 27.7–32.3 | 140 | Cabin | Macro ECU rack-slide | *"And the brass calendar plate bolted beside the washbasin reads April 14, 1912."* | Porcelain washbasin, brass swan faucet, riveted `"APRIL 14, 1912"` brass plate |
+| B08 | 970–1109 | 32.3–37.0 | 140 | Cabin | OTS past Protagonist left third | *"On the lower bunk three feet away, a skinny eight-year-old boy in a ragged cap is wide awake,"* | Tommy (`size 0.72`) in tweed flat-cap & oversized navy knit, cold breath puff |
+| B09 | 1110–1229 | 37.0–41.0 | 120 | Cabin | Macro low-angle glide | *"...nervously spinning the wheels on a hand-carved wooden toy boat."* | Hand-carved unpainted wooden toy boat with 4 spinning wheels & iron axles |
+| B10 | 1230–1349 | 41.0–45.0 | 120 | Cabin | Intimate 3/4 CU, rule-of-thirds right | *"`'Can't sleep either?'` he whispers."* | Tommy timid lip-sync (`talk()`), warm cheek key + `7500K` icy rim, breath puff |
+| B11 | 1350–1499 | 45.0–50.0 | 150 | Cabin | Slow push-in CU | *"`'My name's Tommy. My dad's waiting for us in New York.'`"* | Tommy shy hopeful expression change inside blink, holding toy boat |
+| B12 | 1500–1649 | 50.0–55.0 | 150 | Cabin | Medium arc Protagonist | *"Before you can answer, you reach into your coat pocket and pull out a crooked brass coin with a small notch filed into its edge..."* | Protagonist seated lean-forward, crooked notched brass coin in hand |
+| B13 | 1650–1789 | 55.0–59.6 | 140 | Cabin | High-speed ECU upward tilt | *"You flip it once. As it spins in mid-air, something inside your skull clicks open."* | Spinning notched brass coin ECU + electric `#00E5FF` cyan pulse ring |
+| B14 | 1790–1949 | 59.7–65.0 | 160 | Cabin | Intense push-in + cyan sweep | *"Your brain doesn't just think. It calculates. Air pressure, steel rivet stress..."* | Protagonist glowing `#00E5FF` eye-glint + cabin holographic wireframe sweep |
+| B15 | 1950–2119 | 65.0–70.6 | 170 | Cutaway | Hero orbital sweep | *"...water temperature outside the hull, the exact architectural blueprints of every deck above your head."* | 16-compartment Titanic blueprint cutaway, 29 amber boilers, crimson fracture, HUD |
+| B16 | 2120–2249 | 70.7–75.0 | 130 | Cabin | Dramatic wide pull-back | *(Act 1B resonance hold into Title Card)* | Warm G-deck cabin + translucent glowing cyan Titanic decks rising overhead |
