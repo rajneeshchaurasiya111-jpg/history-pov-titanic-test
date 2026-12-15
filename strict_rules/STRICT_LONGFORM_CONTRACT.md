@@ -1,84 +1,70 @@
-# STRICT_LONGFORM_CONTRACT.md — `history-pov-longform-kit` (v3 Full Blender 5.3 + 5-Agent Edition)
-> Bulletproof Anti-Shortcut Production Contract for **16:9 Widescreen (`1920x1080`, `24/30 fps`, `12–20 min` Long-Form) Historical "What If" POV Videos** built with **FULL BLENDER 5.3 (`EEVEE Next` / `Cycles CPU + OIDN`)** + **Bespoke Mastermind 2D Character Cards** + **Borderless Pop-Up Text Overlay**.
+# STRICT_LONGFORM_CONTRACT.md — `history-pov-longform-kit` (v4 Hybrid Studio Edition)
+> Bulletproof Anti-Shortcut Production Contract for **16:9 Widescreen (`1920×1080`, `30 fps`, `12–20 min`) Historical "What If" POV Videos**.
+> **Hybrid Formula:** Fast **`Three.js + Remotion`** engine (`72 × 10s` patch-render chunks, `20` parallel GitHub runners) **+** **Reference-Measured Viral Pacing, Expressions, Sleeved Arms & BG LensBlur DOF** **+** **OUR Superior 3-Map PBR World Detailing** **+** **6 Permanent Active QA Agents**.
+> *(Optional Blender 5.3 Cycles plates also supported for ultra-hero ocean/cutaway clips.)*
 >
-> *(Skill Separation — NEVER mix contracts: `strict-rule.md` = `rick-style-short` 9:16 60s Blender · `sea_water_strict_rule.md` = `cartoon-shorts-kit` 9:16 60s Three.js · **`STRICT_LONGFORM_CONTRACT.md` = `history-pov-longform-kit` v3 16:9 Full Blender 5.3 Long-Form**.)*
+> *(Skill Separation — NEVER mix contracts: `strict-rule.md` = `rick-style-short` 9:16 60s Blender · `sea_water_strict_rule.md` = `cartoon-shorts-kit` 9:16 60s Three.js · **`STRICT_LONGFORM_CONTRACT.md` = `history-pov-longform-kit` v4 Hybrid 16:9 Long-Form**.)*
 
 ---
 
-## 0. Hard Lessons Baked In (From Real Titanic v1–v3 Audits — NEVER Repeat!)
-Every rule below blocks a **real defect actually caught in this project**:
-
-1. **NO Head / Hair / Hat Clipping Into Bunks or Ceilings:** Protagonist's hair spikes pierced the upper bunk rail and Tommy's flat-cap grazed the bunk underside because no geometry collider check existed. → **NOW ENFORCED BY `checkers/agents/agent_geometry_clipping.py` (`>= 5 cm` hard gap, `>= 12 cm` target!).**
-2. **NO Reused Pirate-Kit Characters / NO Brown Hands / NO Plum Ink:** Legacy `kit/character/paint.ts` used plum `#321D26` ink, brown `#2E1415` hands, and pirate cone-tuft hair spikes. → **NOW ENFORCED BY `checkers/agents/agent_character_style.py`: jet-black hands `#0A0A0D` (`max RGB <= 18`), jet-black outline `#0D0D10` (`max RGB <= 22`), bespoke swept-back Mastermind hairstyle, `>= 20` drawn expressions!**
-3. **NO Chunky Boxy HUD Text:** Filled rectangular dark boxes made `B14`/`B15` cluttered and crowded. → **NOW ENFORCED BY `checkers/agents/agent_hud_clutter.py`: ZERO box fills (`opacity = 0`), ZERO borders (`0 px`), borderless floating pop-up text + thin leader line only, `<= 2` callouts/shot, never over faces!**
-4. **NO Flat Untextured Watch/Clock Walls, NO Still Water, NO Flat Moon Discs:** `B01` had a flat blue wall behind the pocket watch; the porthole had a static blue circle + white disc moon. → **NOW ENFORCED BY Full Blender 5.3 + `checkers/agents/agent_environment_depth.py` (`albedo + normal/bump + roughness` on every hero/bg wall, real animated `Ocean Modifier` + foam, real HDRI / volumetric drifting clouds, raytraced museum glass)!**
-5. **Read First, Print Proof:** Read every required file for the active step and print **`READ OK: <path>`**.
-6. **ZERO Local Termux Heavy Renders:** Run ALL Blender renders, contact sheets, and `1080p` video shards on **GitHub Actions** (`max-parallel: 20`, each shard **`<= 25–30 min`** to prevent runner drops!). Never install Termux packages (`pkg`, `apt`) without user permission.
-7. **Every User Note Becomes an Executable Test:** Add every new mistake & fix to `episodes/<name>/RULES.md`, `references/known_errors.md`, and the 4 Python QA agents under `checkers/agents/`.
+## 0. Hard Lessons Baked In (Titanic v1–v3 + Reference Analysis — NEVER Repeat!)
+1. **NO Head / Hair / Hat Clipping Into Bunks, Ceilings or Pipes:** Enforced by **`agent_geometry_clipping.py`** (`>= 5 cm` hard gap, `>= 12 cm` target; bunk upper rail `>= 1.68 m`, cabin ceiling `2.65–2.80 m`).
+2. **NO Recycled Pirate-Kit Rigs / NO Bare Wire Arms / NO Brown Hands / NO Plum Ink:** Enforced by **`agent_character_style.py`** + **`agent_pacing_and_motion.py`**: **jet-black hands `#0A0A0D` (`max RGB <= 18`)**, **jet-black outline `#0D0D10` (`max RGB <= 22`)**, **bespoke swept-back Mastermind hairstyle** (zero cone-tuft spikes!), **sleeved rounded arms + 5 articulated hand swaps (`relaxed`, `grip`, `point`, `open_shock`, `cover_mouth`)**, **`>= 20` drawn expressions**!
+3. **NO Chunky Boxy HUD Rectangles:** Enforced by **`agent_hud_clutter.py`**: **borderless floating pop-up text + slim leader line only** (`box_bg_opacity = 0`, `border = 0 px`, `<= 2` callouts/shot, `<= 6` words, clear of faces!).
+4. **NO Flat Hero Back-Walls / NO Still Water / NO Flat Moon Discs / NO Flat Unblurred Backgrounds:** Enforced by **`agent_environment_depth.py`**: **3-map PBR** (`albedo + normal/bump + roughness`) on every hero wall (incl. watch/clock back-walls!), **animated `kit/sea.ts` waves + drifting cloud shader**, and **`4–8 px` soft BG LensBlur/DOF** on CU/OTS shots!
+5. **NO Dead Slow Shots:** Measured from the 15-min reference video (`112` cuts / `180 s` = `37.3 cuts/min`, median **`1.44 s`**!). Enforced by **`agent_pacing_and_motion.py`**: median **`<= 3.5 s`** (`<= 2.8 s` in `0–90 s` hook, hard max **`5.5 s`**), continuous camera drift (`1.00 → 1.05`), **`1-frame` hard shock/comedy snaps**, snappy `4–6` shape lip-sync strictly on quoted speech!
+6. **NO Full Re-Renders on `12-min` Videos:** Use **`72 × 10s` (`300 f`) independent silent `NoCaptions` chunks** (`references/patch_render_12min_pipeline.md`) with `only_chunks` patch re-renders + **`ffmpeg -c:v copy`** stitch/remux!
+7. **Read First & Termux Safety:** Print `READ OK: <path>` for every required doc; never run heavy 1080p renders locally on Termux or install `pkg`/`apt` without permission; never modify original uploaded files.
 
 ---
 
-## 1. Engine Lock: FULL BLENDER 5.3 (`references/blender_longform_pipeline.md`)
-
-| Scene / Shot Class | Locked Blender 5.3 Engine | Quality / Speed Gate |
-|---|---|---|
-| **Long-form dialogue, cabins, museums, corridors (`12–15 min`)** | **Blender 5.3 `EEVEE Next`** | Raytraced GI/SSR on, `64` TAA samples, soft shadows, volumetric fog tile `4 px` (keeps `20` shards fast & under timeout!) |
-| **Hero macro plates, exterior ocean, glass refraction, Titanic cutaway** | **Blender 5.3 `Cycles CPU + OIDN`** | `24–48` samples, `adaptive_sampling=True`, `noise_threshold=0.02`, `RGB_ALBEDO_NORMAL` denoising |
-
-- **Cost Test FIRST:** Always render a **`10`-frame `960x540` cost test** on GitHub Actions, compute `(s/frame × total_frames / 20) × 1.35`, and report exact ETA before launching shards!
-- **Real Ocean & Water:** Animated **`Ocean Modifier`** (`resolution >= 16`, `use_foam = True`, linear `time` keyframed across entire shot/episode) — **ZERO** static blue circles or flat planes!
-- **Real Sky & Clouds:** **Poly Haven CC0 HDRI** + **drifting volumetric / noise cloud layers** — **ZERO** flat white 2D moon discs!
-- **Real Museum / Interior Glass:** Thin `Principled BSDF` glass (`Transmission 0.96`, `IOR 1.50`, `Roughness 0.03`) + floating spotlight dust motes + textured fluted marble/stone/plaster back-walls behind hero props!
-- **Clearances:** G-Deck / cramped cabin ceilings **`>= 2.65–2.80 m`**, upper bunk rails **`>= 1.68 m`** above floor whenever a seated character sits underneath (`>= 12 cm` head clearance target!).
+## 1. Engine & Pipeline Lock: Hybrid `Three.js + Remotion` (Patch-Render)
+- **Format:** `1920×1080` (`16:9`), `30 fps`, **`NoCaptions` silent master first** → borderless pop-ups + synced word subtitles + 3-track audio muxed via **`ffmpeg -c:v copy`**.
+- **Parallel Cloud Rendering:** GitHub Actions Free **`max-parallel: 20`**, `--gl=swangle --concurrency=1`, **`72 × 10 s` (`300 f`) chunks** (`5-frame` overlap + `-ss 0.1667` trim), `manifest.json` per chunk, **`only_chunks: "31,44"`** patch mode so fixing 1 mistake takes **`~2 min`** instead of restarting from frame 0!
+- **World Detail + DOF Merge:**
+  - Keep **OUR kit's rich 3-map PBR textures** (rivets, plank seams, peeling paint, brass patina, engraved dials, fluted marble museum walls, spotlight dust motes).
+  - Add **reference's subtle `4–8 px` BG LensBlur/DOF** on CU & OTS shots + **animated `kit/sea.ts` waves + drifting cloud shader**!
 
 ---
 
-## 2. Locked Character Standard: Bespoke Mastermind 2D Cards (`references/mastermind_character_spec.md`)
-
-- **Outline / Ink:** **`#0D0D10` jet black** (`max RGB <= 22`) — BANNED: `#321D26` plum, `#2B1820`.
-- **Hands / Gloves / Limbs:** **`#0A0A0D` pure jet black** (`max RGB <= 18`) — BANNED: `#2E1415` brown/maroon.
-- **Protagonist Design:** **Bespoke original 2D vector illustration card** (`>= 1024x1536` transparent PNG atlas or layered SVG/Grease Pencil) — **sleek swept-back / side-parted layered Mastermind hair**, sharper jawline, tailored coat lapels/collar seated into neck, analytical eyes (`#00E5FF` cyan iris glint during IQ scan beats ONLY). **ZERO pirate-kit bean body, ZERO cone-tuft hair spikes, ZERO recycled presets!**
-- **Cast & Era Lock:** Every supporting/child character (e.g. Tommy, Age 8, `0.68–0.72×` height, brown tweed flat-cap, oversized knit sweater, footstool) gets **2-source historical verification** in `research_brief.json` and a brand-new silhouette.
-- **20+ Drawn Expressions:** All 20+ expressions actually drawn & rendered (not empty dict names!). Mouth moves **ONLY** on quoted character speech (`talk()` syllable shapes); listeners stay closed.
-- **Lighting & Shadows on 2D Cards in Blender:** Flat to camera (`Track To` Y-axis / billboard), lit by real Blender lights (no washed-out pure emission), casting real raytraced/EEVEE ground contact shadows (`45–60%`) + projected directional shadows + `15%` rim light.
+## 2. Hybrid Character & Motion Lock (`references/reference_style_profile.md` + `mastermind_character_spec.md`)
+- **Outline Ink:** **`#0D0D10` jet black** (`max RGB <= 22`). **Hands:** **`#0A0A0D` pure jet black** (`max RGB <= 18`).
+- **Arms & Hands (Reference Upgrade!):** **Sleeved rounded arms** (matching coat/sweater!) + **5 articulated hand swaps** (`relaxed`, `grip`, `point`, `open_shock`, `cover_mouth`) — zero bare wire stick arms!
+- **Face & Acting (Reference Upgrade!):** **Bold pill-rounded eyebrows** floating above eyes, soft coral-pink cheek blush + red panic flush, **`1-frame` hard shock pops** on peak moments, `4-frame` blinks every `2.5–4.5 s`, snappy `4–6` shape `talk()` lip-sync strictly on quoted lines!
+- **Bespoke Identity:** Sleek swept-back/layered Mastermind hair & tailored coat lapels (ZERO pirate-kit cone-tufts!), `>= 20` drawn expressions, 2-source historical dress lock (`research_brief.json`).
+- **Grounding:** `45–60%` soft contact shadow under boots, `15%` directional rim light matching practical key (`2400K` indoor vs `7500K` exterior), subtle lifted darks (`#271E15` / `#1C2438`, NO crushed `#000`).
 
 ---
 
-## 3. The 5 Permanent Active QA Agents (`checkers/agents/`)
+## 3. Fast Reference-Matched Camera & Audio Rules
+- **Shot Pattern Rotation:** `Tilted Wide Establishing → OTS 2-Shot → Tight CU (+ BG LensBlur) → Macro Prop ECU → Side-View Cutaway Schematic`.
+- **Pacing:** Median **`1.5–3.5 s`** (hook `0–90 s`: `<= 2.8 s`, hard max **`5.5 s`**), continuous push-in (`1.00 → 1.05`), impact-only single-axis shake (`3–14 f`), zero literal room signboards.
+- **Audio Target (Ref Measured `-13.4 LUFS / 2.9 LU` → YouTube Safe!):**
+  - `--music-lu 20 --duck-db 8 --ambience-lu 26 --fps 30 --target -14 --ceiling -1`, **`alimiter=level=0`**, **`LRA <= 4.0 LU`**, `2–3 s` dead silence before peak crisis reveals, `>= 0.8 SFX/sec` (zero voice-like SFX).
 
-Run **ALL 4 automated agents** BEFORE launching ANY Blender render shards (plus **Agent 5 Blind Critic** on every rendered still strip!):
+---
+
+## 4. The 6 Permanent Active QA Agents (`checkers/agents/`)
+Run **ALL 5 automated Python agents** BEFORE launching ANY render shards (plus **Agent 6 Blind Critic** on every rendered sheet!):
 
 ```bash
 python3 checkers/agents/run_all_agents.py out/scene_meta.json --min-expressions 20
 ```
 
-| # | Agent | Script / File | Blocks |
+| # | Agent | File | Enforces |
 |---|---|---|---|
-| 1 | **Geometry & Clipping Agent** | `checkers/agents/agent_geometry_clipping.py` | Head, hair, hat, or torso `< 5 cm` from / clipping upper bunks, ceilings, pipes, walls, vitrines, or props |
-| 2 | **Character Style & Ink Agent** | `checkers/agents/agent_character_style.py` | Recycled pirate-kit rigs, cone-tuft hair spikes, non-black hands (`max RGB > 18`), non-black ink (`max RGB > 22`), `< 20` expressions, `< 2` historical sources |
-| 3 | **HUD & Pop-Up Text Agent** | `checkers/agents/agent_hud_clutter.py` | Filled rectangular HUD boxes (`opacity > 0`), box borders (`> 0 px`), `> 2` simultaneous callouts, `> 6` words/callout, overlap with character heads |
-| 4 | **Environment Depth & Water Agent** | `checkers/agents/agent_environment_depth.py` | Non-Blender engine, flat walls missing albedo/normal/roughness maps, static water circles, flat 2D moon discs, missing HDRI/volumetric clouds, literal room signboards |
-| 5 | **Blind Critic Agent** | `checkers/agents/agent_blind_critic.md` | Independent pixel-by-pixel visual audit on Character Sheet, Props Sheet, Contact Sheet & full `1920x1080` MP4 frame extracts |
+| 1 | **Geometry & Clipping** | `agent_geometry_clipping.py` | Head/hair/hat/torso `>= 5 cm` clear of bunks, ceilings, pipes, walls, vitrines |
+| 2 | **Character Style & Ink** | `agent_character_style.py` | Jet-black hands `#0A0A0D`, jet-black ink `#0D0D10`, bespoke swept hair, zero pirate reuse, `>= 20` exprs, `>= 2` sources |
+| 3 | **HUD & Pop-Up Text** | `agent_hud_clutter.py` | Borderless floating pop-up text ONLY (0 fill opacity, 0 box border, `<= 2`/shot, `<= 6` words, clear of faces) |
+| 4 | **Environment Depth & Water** | `agent_environment_depth.py` | 3-map PBR hero walls, `4–8 px` BG LensBlur/DOF, animated `kit/sea.ts`/Ocean water, drifting clouds, zero flat moon discs/signboards |
+| 5 | **Pacing, Arms & Motion** | `agent_pacing_and_motion.py` | Ref-grade `<= 3.5 s` median (`<= 2.8 s` hook, `<= 5.5 s` max), sleeved arms, 5 hand swaps, 1-frame shock pop, bold pill brows, quoted-only lip-sync |
+| 6 | **Blind Critic** | `agent_blind_critic.md` | Pixel-by-pixel visual reject audit on Character Sheet, Props Sheet, Contact Sheet & full `1920×1080` MP4 frames |
 
 ---
 
-## 4. Mandatory 5 User Approval Stops
-
-1. **Stop 1 — Topic, Hook & Premise:** Event, unfair advantage, emotional stakes, anchor object (notched crooked brass coin), sub-genre rotation.
-2. **Stop 2 — `research_brief.json` + Dual Script (`wc -w` = `1,950–2,400 w`):** 2-source historical cast/world sheet + plain `voice_en.txt` + exact-matching `voice_en_directed.txt` (ElevenLabs emotion/voice tags).
-3. **Stop 3 — Blender Character Sheet + Props Sheet + 16:9 Contact Sheet + `run_all_agents.py PASS`:** Must visually pass **Agent 5 Blind Critic** with **zero clipping, jet-black hands/ink, bespoke Mastermind hair, borderless pop-up text, textured watch wall, real animated ocean & clouds** — approved **before** full video render!
-4. **Stop 4 — Act 1 Moving Test (`300–600 f`):** Proves real ocean motion, drifting clouds, acting, lip-sync, borderless kinetic pop-ups, camera pacing (`<= 180 f` / `4–6 s` beats, `0` uncovered frames), and audio sync.
-5. **Stop 5 — Final Master `1080p` MP4 + Thumbnail + QC:** Full `ebur128` (`-14.0 ± 0.5 LUFS`, `<= -1.0 dBTP`, `alimiter=level=0`), patched `16:9` `flaw_scan.py` (`384x216`), `freezedetect` (`0` frozen spans), full-res `1920x1080` PNG extracts across Acts 1–4. **Never publish or upload.**
-
----
-
-## 5. Audio, Subtitles & Borderless Typography Standard
-- **Clean Master First:** Render Blender `NoText` silent master first (`1920x1080`, `H.264 CRF 16`), then composite **borderless floating pop-up callouts** + synced word subtitles + mux audio with **`ffmpeg -c:v copy`** (never re-render 3D frames just to tweak text or audio!).
-- **3-Track Audio Mix:** Ambient room tone + real ocean/ship foley (`>= 0.8 SFX/sec`, zero voice-like SFX) + dynamic score (`--music-lu 20 --duck-db 8 --ambience-lu 26 --target -14 --ceiling -1`) + **3 s dead silence** before peak crisis impact. Always set `alimiter=level=0`!
-- **Pacing:** `1,950–2,400` spoken words (`~145 WPM`, `13–16 min`), `0` uncovered frames, every beat **`<= 6.0 s`**, Dutch tilts (`8°–20°`) on crises, impact-only camera shake (`3–14 f`, single axis), **zero literal room signboards**.
-
----
-
-## 6. Continuous Improvement & Reporting Checklist
-- After every build or fix, append new bugs + root causes + fixes to `references/known_errors.md` and `episodes/<name>/RULES.md`.
-- Always end replies with: **defects fixed**, **files updated**, **`run_all_agents.py` result (`4/4 PASS`)**, **Blind Critic verdict**, **exact verified render time/run ID**, and **remaining risks**.
+## 5. Mandatory 5 User Approval Stops
+1. **Stop 1 — Topic & Hook:** Verified event, unfair advantage, stakes, crooked notched brass coin anchor.
+2. **Stop 2 — `research_brief.json` + Dual Script (`wc -w` = `1,950–2,400 w`):** 2-source cast/world + `voice_en.txt` + ElevenLabs `voice_en_directed.txt`.
+3. **Stop 3 — `run_all_agents.py PASS (5/5)` + Character/Props/Contact Sheets:** Visually approved by Agent 6 Blind Critic + User BEFORE video chunks!
+4. **Stop 4 — Act 1 Chunk Test (`10–30 s`):** Proves fast cuts, sleeved arms, 1-frame shock pop, BG DOF blur, animated water/clouds, borderless pop-ups, & lip-sync.
+5. **Stop 5 — Full `12–15 min` Master (`72` chunks stitched `-c:v copy`) + Thumbnail + QC:** Patched `16:9` `flaw_scan.py` (`384×216`), `freezedetect` (`0` frozen spans), `ebur128` (`-14.0 LUFS`), full-res `1080p` PNG extracts. **Never publish/upload automatically.**
