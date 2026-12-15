@@ -13,9 +13,9 @@ import { buildAllTitanicSets, PLACE_X } from "./sets_titanic";
 import { activeCast } from "./acting";
 import { camLocal, CAPTION_CARDS, D_SCALE, HEIGHT, shotAt, WIDTH } from "./layout";
 
-export interface TitanicTestProps {
+export type TitanicTestProps = {
   captions?: boolean;
-}
+};
 
 const Inner: React.FC = () => {
   const F = Math.floor(useCurrentFrame());

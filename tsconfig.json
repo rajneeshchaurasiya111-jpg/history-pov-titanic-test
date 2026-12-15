@@ -17,6 +17,9 @@
     "examples",
     "checkers",
     "shorts",
-    "episodes"
+    "episodes/titanic_test"
+  ],
+  "exclude": [
+    "episodes/ep01_titanic"
   ]
 }
