@@ -76,9 +76,12 @@ def check_clipping(meta: dict):
         hat_r = max(hr, float(ch.get("hat_max_radius", hr)))
         hair_top_y = float(ch.get("hair_top_y", hc[1] + hat_r))
 
-        # Tight bounding box covering entire head + hair sweep/spikes + hat brim
-        head_min = [hc[0] - hat_r, hc[1] - hr, hc[2] - hat_r]
-        head_max = [hc[0] + hat_r, max(hc[1] + hat_r, hair_top_y), hc[2] + hat_r]
+        # Tight bounding box covering entire head + hair sweep/spikes + hat brim (supports Y-up & Blender Z-up!)
+        up_idx = 2 if meta.get("up_axis", "y").lower() == "z" else 1
+        head_min = [hc[0] - hat_r, hc[1] - hat_r, hc[2] - hat_r]
+        head_max = [hc[0] + hat_r, hc[1] + hat_r, hc[2] + hat_r]
+        head_min[up_idx] = hc[up_idx] - hr
+        head_max[up_idx] = max(hc[up_idx] + hat_r, hair_top_y)
 
         for col in colliders:
             cname = col.get("name", "unnamed")

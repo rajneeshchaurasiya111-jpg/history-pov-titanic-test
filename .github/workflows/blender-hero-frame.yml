@@ -1,0 +1,218 @@
+name: Titanic Blender 5.3 Hero Frame — 18-Runner Parallel Cycles (192 spp!)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'episodes/titanic_blender_hero/**'
+      - '.github/workflows/blender-hero-frame.yml'
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install system fonts + Python Pillow/NumPy
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
+          python -m pip install --quiet numpy pillow scipy
+      - name: Cache Blender 5.3
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender-5.3
+          key: blender-5.3-linux-x64-v2
+      - name: Download Blender 5.3 if not cached
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender-5.3
+          TAR_NAME=$(curl -s https://download.blender.org/release/Blender5.3/ | grep -oE 'blender-5\.3\.[0-9]+-linux-x64\.tar\.xz' | sort -V | tail -n 1)
+          echo "Downloading $TAR_NAME"
+          curl -fL "https://download.blender.org/release/Blender5.3/${TAR_NAME}" -o /tmp/blender53.tar.xz
+          tar -xf /tmp/blender53.tar.xz -C ~/blender-5.3 --strip-components=1
+          rm -f /tmp/blender53.tar.xz
+          BPY=$(ls ~/blender-5.3/*/python/bin/python3.* | head -n 1)
+          "$BPY" -m ensurepip --upgrade || true
+          "$BPY" -m pip install --no-cache-dir --quiet pillow numpy scipy
+      - name: Prep bespoke Mastermind character cards + 3-map PBR textures + Poly Haven HDRI
+        shell: bash -eo pipefail {0}
+        run: |
+          mkdir -p build_assets build_out
+          python3 episodes/titanic_blender_hero/prep_cards_and_tex.py \
+            --protag-src episodes/titanic_blender_hero/assets/protagonist_raw.jpg \
+            --tommy-src episodes/titanic_blender_hero/assets/tommy_raw.jpg \
+            --out-dir build_assets
+          curl -fsSL "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/rogland_moonlit_night_2k.hdr" \
+            -o build_assets/moonlit_night_2k.hdr || echo "HDRI fallback procedural clouds active"
+          ls -lh build_assets/
+      - name: Build Blender 5.3 .blend + export scene_meta.json + RUN ALL 4 QA AGENTS (MUST PASS 4/4!)
+        shell: bash -eo pipefail {0}
+        run: |
+          ~/blender-5.3/blender -b -y --factory-startup \
+            -P episodes/titanic_blender_hero/build_titanic_hero_frame.py -- \
+            --assets build_assets --out-dir build_out --mode build
+          python3 checkers/agents/run_all_agents.py build_out/scene_meta.json --min-expressions 20 | tee build_out/agents_report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: titanic-blender-pack
+          path: |
+            build_out/titanic_hero.blend
+            build_out/scene_meta.json
+            build_out/agents_report.txt
+            build_assets/
+          retention-days: 2
+
+  render-hero-cycles:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender-5.3
+          key: blender-5.3-linux-x64-v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: titanic-blender-pack
+          path: pack
+      - name: Render 1920x1080 Cycles EXR shard ${{ matrix.shard }} (16 spp, seed=$((101 + ${{ matrix.shard }})))
+        shell: bash -eo pipefail {0}
+        run: |
+          mkdir -p out_exr
+          SEED=$((101 + ${{ matrix.shard }}))
+          # Pack keeps relative folders under pack/build_out & pack/build_assets!
+          ~/blender-5.3/blender -b -y --factory-startup \
+            -P episodes/titanic_blender_hero/build_titanic_hero_frame.py -- \
+            --assets pack/build_assets \
+            --out-dir out_exr \
+            --blend-in pack/build_out/titanic_hero.blend \
+            --mode hero \
+            --samples 16 \
+            --seed "$SEED" \
+            --pct 100 \
+            --denoise 0 \
+            --save-exr 1 \
+            --out-file "out_exr/hero_shard_${{ matrix.shard }}.exr"
+          ls -lh out_exr/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-exr-shard-${{ matrix.shard }}
+          path: out_exr/
+          retention-days: 1
+
+  render-bonus-views:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        view: [porthole, ots, charsheet, hero_single_oidn]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender-5.3
+          key: blender-5.3-linux-x64-v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: titanic-blender-pack
+          path: pack
+      - name: Render bonus 1080p Cycles view ${{ matrix.view }} (32 spp + OIDN)
+        shell: bash -eo pipefail {0}
+        run: |
+          mkdir -p out_view
+          MODE="${{ matrix.view }}"
+          if [ "$MODE" = "hero_single_oidn" ]; then
+            MODE="hero"
+          fi
+          ~/blender-5.3/blender -b -y --factory-startup \
+            -P episodes/titanic_blender_hero/build_titanic_hero_frame.py -- \
+            --assets pack/build_assets \
+            --out-dir out_view \
+            --blend-in pack/build_out/titanic_hero.blend \
+            --mode "$MODE" \
+            --samples 32 \
+            --seed 202 \
+            --pct 100 \
+            --denoise 1 \
+            --save-exr 0 \
+            --out-file "out_view/${{ matrix.view }}_1080.png"
+          ls -lh out_view/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-view-${{ matrix.view }}
+          path: out_view/
+          retention-days: 2
+
+  merge-and-qa:
+    needs: [prepare, render-hero-cycles, render-bonus-views]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender-5.3
+          key: blender-5.3-linux-x64-v2
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - name: Merge 12 EXR shards (192 spp!) + OIDN + Borderless Pop-Up Text + QA Strip
+        shell: bash -eo pipefail {0}
+        run: |
+          mkdir -p final_hero all_exrs
+          cp dl/blender-exr-shard-*/*.exr all_exrs/
+          cp dl/blender-view-*/*.png final_hero/
+          cp dl/titanic-blender-pack/build_out/agents_report.txt final_hero/ 2>/dev/null || cp dl/titanic-blender-pack/agents_report.txt final_hero/ 2>/dev/null || true
+          cp dl/titanic-blender-pack/build_assets/protagonist_card.png final_hero/ 2>/dev/null || true
+          cp dl/titanic-blender-pack/build_assets/tommy_card.png final_hero/ 2>/dev/null || true
+          ls -la dl/titanic-blender-pack/ || true
+
+          ~/blender-5.3/blender -b -y --factory-startup \
+            -P episodes/titanic_blender_hero/merge_cycles_shards.py -- \
+            --exr-glob "all_exrs/*.exr" \
+            --out-clean "final_hero/titanic_hero_blender_192spp_clean.png" \
+            --out-popup "final_hero/titanic_hero_blender_192spp_popup.png"
+
+          BPY=$(ls ~/blender-5.3/*/python/bin/python3.* | head -n 1)
+          "$BPY" - <<'PY'
+          from PIL import Image, ImageDraw
+          import glob, os
+
+          # Build crisp 2x2 overview board of Hero 192spp + Pop-Up + Porthole Ocean/Clouds + OTS Tommy!
+          tiles = [
+              ("1. HERO 192 spp (12x16 parallel Cycles) CLEAN", "final_hero/titanic_hero_blender_192spp_clean.png"),
+              ("2. HERO 192 spp + BORDERLESS POP-UP TEXT", "final_hero/titanic_hero_blender_192spp_popup.png"),
+              ("3. PORTHOLE: REAL OCEAN MODIFIER + CLOUDS", "final_hero/porthole_1080.png"),
+              ("4. OTS: BESPOKE MASTERMIND -> TOMMY + TOY BOAT", "final_hero/ots_1080.png"),
+          ]
+          tw, th, pad, hdr = 960, 540, 12, 34
+          board = Image.new("RGB", (2 * tw + 3 * pad, 2 * (th + hdr) + 3 * pad), (12, 18, 30))
+          draw = ImageDraw.Draw(board)
+          for idx, (lbl, p) in enumerate(tiles):
+              if not os.path.exists(p): continue
+              r, c = divmod(idx, 2)
+              x0, y0 = pad + c * (tw + pad), pad + r * (th + hdr + pad)
+              draw.text((x0 + 8, y0 + 8), lbl, fill=(0, 229, 255))
+              im = Image.open(p).convert("RGB").resize((tw, th), Image.Resampling.LANCZOS)
+              board.paste(im, (x0, y0 + hdr))
+          board.save("final_hero/blender_hero_board_v1.jpg", quality=92)
+          print("Saved final_hero/blender_hero_board_v1.jpg")
+          PY
+          ls -lh final_hero/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: titanic-blender-hero-v1
+          path: final_hero/
+          retention-days: 7
