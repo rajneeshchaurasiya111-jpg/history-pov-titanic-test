@@ -183,7 +183,7 @@ jobs:
               ("B10", 1289, "Can't Sleep", "\"Can't sleep either?\" he whispers."),
               ("B11", 1424, "Tommy Hope", "\"My name's Tommy. Dad's waiting in NY.\""),
               ("B12", 1574, "Notched Coin", "crooked brass coin w/ notch filed in edge."),
-              ("B13", 1719, "Coin Flip ECU", "flip it once — something clicks open!"),
+              ("B13", 1719, "Coin Flip ECU", "flip it once - something clicks open!"),
               ("B14", 1869, "IQ Scan Eyes", "brain calculates: air pressure, rivet stress"),
               ("B15", 2034, "16-Comp Hull", "water temp 28F, blueprints of every deck."),
               ("B16", 2184, "Decks Finale", "HOLD: glowing decks above your head."),
@@ -223,7 +223,7 @@ jobs:
           sh = top_bar + rows * (th + hdr + ftr + pad) + pad
           sheet = Image.new("RGB", (sw, sh), (14, 21, 36))
           draw = ImageDraw.Draw(sheet)
-          draw.text((18, 16), "RMS TITANIC ACT 1A/1B TEST — 16:9 CONTACT SHEET (16 BEATS · 75.0s · 2250f @ 30fps · REAL kit/character Character3)", fill=(235, 246, 255))
+          draw.text((18, 16), "RMS TITANIC ACT 1A/1B TEST - 16:9 CONTACT SHEET (16 BEATS | 75.0s | 2250f @ 30fps | REAL kit/character Character3)", fill=(235, 246, 255))
 
           for i, (bid, fr, lbl, cap) in enumerate(beats):
               r, c = divmod(i, cols)
@@ -242,12 +242,12 @@ jobs:
               for li, ln in enumerate(lines):
                   draw.text((x0 + 8, y0 + hdr + th + 5 + li * 14), ln, fill=(220, 232, 248))
 
-          sheet.save("final_sheets/contact_sheet_titanic_v1.jpg", quality=92)
-          print("Saved final_sheets/contact_sheet_titanic_v1.jpg", sw, "x", sh)
+          sheet.save("final_sheets/contact_sheet_titanic_v2.jpg", quality=92)
+          print("Saved final_sheets/contact_sheet_titanic_v2.jpg", sw, "x", sh)
           PY
           ls -lh final_sheets/
       - uses: actions/upload-artifact@v4
         with:
-          name: titanic-test-stills-v1
+          name: titanic-test-stills-v2
           path: final_sheets/
           retention-days: 7

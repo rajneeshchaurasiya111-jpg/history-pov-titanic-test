@@ -76,8 +76,8 @@ export function camLocal(frame: number): CamState {
   const lin = (F - sh.a) / Math.max(1, sh.b - sh.a);
 
   switch (sh.id) {
-    case "B01": // Museum pocket watch macro orbit-out
-      return { pos: lerp3([-0.22, 1.48, 0.56], [0.24, 1.54, 0.88], u), target: [0.0, 1.24, 0.01], fov: mix(36, 40, u), roll: mix(-2, 1, u) };
+    case "B01": // Museum pocket watch macro orbit-out (watch raised cleanly onto velvet cushion!)
+      return { pos: lerp3([-0.22, 1.56, 0.68], [0.24, 1.62, 0.94], u), target: [0.0, 1.33, 0.05], fov: mix(36, 40, u), roll: mix(-2, 1, u) };
     case "B02": // Cutaway Dutch-tilt crisis fracture pull-back
       return { pos: lerp3([1.8, 0.9, 6.2], [3.6, 1.65, 11.2], u), target: [0.8, 0.65, 0.0], fov: mix(44, 48, u), roll: mix(-12, -8, u) };
     case "B03": // Quiet museum medium parallax past vitrine edge
@@ -90,20 +90,20 @@ export function camLocal(frame: number): CamState {
       return { pos: lerp3([-0.25, 1.68, 2.1], [0.32, 1.62, 1.98], u), target: [0.0, 1.18, -0.85], fov: 56, roll: mix(-1.8, 1.8, lin) };
     case "B07": // Macro ECU porcelain washbasin + bolted "APRIL 14, 1912" brass plate
       return { pos: lerp3([0.12, 1.24, -0.78], [0.68, 1.28, -1.06], u), target: [0.66, 1.16, -2.14], fov: mix(38, 34, u), roll: 0 };
-    case "B08": // OTS past Protagonist left shoulder onto Tommy (right third!)
-      return { pos: lerp3([-1.62, 1.48, 0.12], [-1.46, 1.42, 0.04], u), target: [1.1, 1.1, -0.26], fov: 48, roll: 0 };
+    case "B08": // OTS past Protagonist outer shoulder (left 20% rule-of-thirds!) onto Tommy right third
+      return { pos: lerp3([-0.92, 1.46, 0.34], [-0.74, 1.40, 0.24], u), target: [1.10, 1.06, -0.26], fov: 48, roll: 0 };
     case "B09": // Macro low-angle glide onto Tommy's wheeled wooden toy boat
       return { pos: lerp3([0.46, 0.76, 0.78], [0.68, 0.82, 0.56], u), target: [1.08, 0.69, 0.05], fov: 36, roll: mix(-2, 0, u) };
     case "B10": // Tommy timid whisper 3/4 CU (>1.6m / >19 deg crisp cut from B09 macro!)
       return { pos: lerp3([-0.82, 1.32, 0.96], [-0.28, 1.20, 0.74], u), target: [1.08, 1.12, -0.28], fov: 40, roll: 0 };
-    case "B11": // Tommy shy hopeful frontal low-angle push-in CU (>28 deg cut from B10!)
-      return { pos: lerp3([0.92, 1.06, 0.56], [0.96, 1.08, 0.36], u), target: [1.1, 1.12, -0.28], fov: mix(42, 37, u), roll: 0 };
+    case "B11": // Tommy shy hopeful full-face + flat-cap + toy boat push-in CU (>26 deg cut from B10!)
+      return { pos: lerp3([0.62, 1.18, 1.12], [0.76, 1.14, 0.84], u), target: [1.08, 1.04, -0.26], fov: mix(44, 40, u), roll: 0 };
     case "B12": // Protagonist reaches for crooked notched brass coin
       return { pos: lerp3([0.08, 1.36, 1.15], [-0.18, 1.38, 0.92], u), target: [-0.95, 1.14, -0.05], fov: 44, roll: 0 };
-    case "B13": // Spinning notched brass coin ECU + cyan pulse ring!
-      return { pos: lerp3([-0.55, 1.36, 1.12], [-0.62, 1.42, 0.82], u), target: [-0.78, 1.38, 0.34], fov: mix(38, 34, u), roll: mix(-4, 4, u) };
-    case "B14": // Protagonist IQ Awakening glowing #00E5FF eye-glint + cabin wireframe!
-      return { pos: lerp3([0.15, 1.38, 0.92], [-0.08, 1.38, 0.64], u), target: [-1.05, 1.3, -0.22], fov: mix(44, 38, u), roll: mix(2, -3, u) };
+    case "B13": // Spinning notched brass coin centered ECU + cyan pulse ring!
+      return { pos: lerp3([-0.55, 1.46, 1.18], [-0.62, 1.48, 0.92], u), target: [-0.78, 1.44, 0.34], fov: mix(42, 38, u), roll: mix(-3, 3, u) };
+    case "B14": // Protagonist IQ Awakening glowing #00E5FF eye-glint + FULL cabin HUD card visible!
+      return { pos: lerp3([0.28, 1.46, 1.18], [0.02, 1.44, 0.88], u), target: [-0.95, 1.38, -0.26], fov: mix(50, 44, u), roll: mix(2, -2, u) };
     case "B15": // Full 3D Titanic 16-compartment blueprint cutaway hero orbital sweep!
       return {
         pos: [mix(-4.6, 5.2, lin), mix(2.2, 3.1, u), mix(11.4, 9.6, u)],

@@ -106,12 +106,13 @@ const Inner: React.FC = () => {
   sets.iqPulseRing.visible = isFlip;
   if (isFlip) {
     const u = (F - sh.a) / Math.max(1, sh.b - sh.a);
-    sets.spinCoin.position.set(-0.78, 1.28 + Math.sin(u * Math.PI) * 0.22, 0.34);
+    sets.spinCoin.position.set(-0.78, 1.38 + Math.sin(u * Math.PI) * 0.08, 0.34);
     sets.spinCoin.rotation.set(u * Math.PI * 6.5, u * Math.PI * 2.2, 0.28);
     const ringMat = sets.iqPulseRing.material as THREE.MeshBasicMaterial;
-    const pulse = Math.max(0, Math.min(1, (u - 0.35) / 0.65));
-    sets.iqPulseRing.scale.setScalar(0.6 + pulse * 4.2);
-    ringMat.opacity = pulse > 0 ? (1 - pulse) * 0.92 : 0;
+    sets.iqPulseRing.position.set(-0.78, 1.42, 0.3);
+    const pulse = Math.max(0, Math.min(1, (u - 0.15) / 0.85));
+    sets.iqPulseRing.scale.setScalar(0.55 + pulse * 2.4);
+    ringMat.opacity = pulse > 0 ? (1 - pulse * 0.65) * 0.92 : 0;
   }
 
   // Cyan #00E5FF IQ wireframe cabin overlay in B14 & B16!
@@ -122,9 +123,9 @@ const Inner: React.FC = () => {
     sets.overheadMiniCutaway.rotation.y = (t - 70.7) * 0.25;
   }
 
-  // Hero 3D Titanic Cutaway animation (B02 crisis & B15 blueprint orbit)
+  // Hero 3D Titanic Cutaway animation (B02 crisis & B15 blueprint orbit — keep scanRing HORIZONTAL via rotation.y!)
   sets.heroCutaway.group.rotation.y = sh.id === "B02" ? -0.18 + Math.sin(t * 0.4) * 0.05 : -0.35 + (t - 65) * 0.14;
-  sets.heroCutaway.scanRing.rotation.z = t * 0.4;
+  sets.heroCutaway.scanRing.rotation.y = t * 0.4;
   const fPulse = 0.55 + 0.45 * Math.sin(t * 6.5);
   (sets.heroCutaway.fracture.material as THREE.MeshBasicMaterial).opacity = sh.id === "B02" ? 0.55 + 0.45 * fPulse : 0.28;
   sets.icebergShard.visible = sh.id === "B02";

@@ -151,10 +151,13 @@ export function buildAllTitanicSets(root: THREE.Group): TitanicSets {
   const { group: vitrine, watch: vitrineWatch } = buildMuseumVitrine();
   museum.add(vitrine);
 
-  // Overhead cold museum accent light
-  const mSpot = new THREE.PointLight("#9CC8FF", 4.2, 12, 1.5);
-  mSpot.position.set(-2.4, 3.8, 2.2);
+  // Overhead cold museum accent light + soft slate wall wash so marble & walls read cleanly!
+  const mSpot = new THREE.PointLight("#A9D2FF", 9.0, 18, 1.3);
+  mSpot.position.set(-2.2, 3.8, 2.5);
   museum.add(mSpot);
+  const mFill = new THREE.PointLight("#7BA2E0", 7.0, 20, 1.2);
+  mFill.position.set(2.8, 3.4, -2.0);
+  museum.add(mFill);
   root.add(museum);
 
   // =========================================================================
@@ -202,11 +205,14 @@ export function buildAllTitanicSets(root: THREE.Group): TitanicSets {
     // Overhead giant steam main pipe span
     bB.cyl(0.36, 5.2, ironPlate, 0, 4.45, rz, [0, 0, Math.PI / 2], 16);
     bB.cyl(0.42, 0.12, brass, 0, 4.45, rz, [0, 0, Math.PI / 2], 16);
-    // Orange practical point light every other bay
+    // Warm orange furnace practical light every bay + soft slate-blue overhead fill so riveted drums shine!
+    const fpt = new THREE.PointLight("#FF8E34", 13.0, 13.0, 1.45);
+    fpt.position.set(0, 1.65, rz);
+    boiler.add(fpt);
     if (row % 2 === 0) {
-      const fpt = new THREE.PointLight("#FF862A", 9.0, 9.5, 1.7);
-      fpt.position.set(0, 1.6, rz);
-      boiler.add(fpt);
+      const cfill = new THREE.PointLight("#7CA4DC", 6.5, 14.0, 1.3);
+      cfill.position.set(0, 4.1, rz + 0.8);
+      boiler.add(cfill);
     }
   }
   boiler.add(bB.done(true));
@@ -288,6 +294,13 @@ export function buildAllTitanicSets(root: THREE.Group): TitanicSets {
   valveWheel.position.set(-0.95, 2.18, -1.52);
   cabinSway.add(valveWheel);
 
+  // Small wooden crate footstool directly beneath Tommy's boots so his feet NEVER float over the aisle!
+  const stool = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.42), bunkWoodMat());
+  stool.position.set(0.92, 0.08, -0.28);
+  stool.receiveShadow = true;
+  stool.castShadow = true;
+  cabinSway.add(stool);
+
   // Stacked bunks on BOTH sides: Left (Protagonist) & Right (Tommy) across ~1.25 m aisle!
   const leftBunk = buildBunkBed(-1, "#753130");
   leftBunk.position.set(-1.45, 0, -0.32);
@@ -304,13 +317,21 @@ export function buildAllTitanicSets(root: THREE.Group): TitanicSets {
     new THREE.MeshBasicMaterial({ color: "#152C52", toneMapped: false })
   );
   pGlass.position.z = -0.01;
-  // Tiny distant stars + moon glow in porthole
+  // Tiny distant stars + subtle icy moon glow in porthole (7500K North Atlantic night)
   const moonDisk = new THREE.Mesh(
-    new THREE.CircleGeometry(0.065, 20),
-    new THREE.MeshBasicMaterial({ color: "#D4EBFF", toneMapped: false })
+    new THREE.CircleGeometry(0.052, 20),
+    new THREE.MeshBasicMaterial({ color: "#E4F4FF", toneMapped: false })
   );
-  moonDisk.position.set(0.08, 0.08, -0.005);
+  moonDisk.position.set(0.09, 0.09, -0.005);
   portG.add(pGlass, moonDisk, pRim);
+  for (const [sx, sy, sr] of [[-0.14, 0.12, 0.011], [-0.08, 0.02, 0.008], [0.02, 0.16, 0.009], [-0.12, -0.06, 0.007], [0.16, -0.04, 0.008]]) {
+    const st = new THREE.Mesh(new THREE.CircleGeometry(sr, 8), new THREE.MeshBasicMaterial({ color: "#CFE8FF", toneMapped: false }));
+    st.position.set(sx, sy, -0.004);
+    portG.add(st);
+  }
+  const horizonLine = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.085), new THREE.MeshBasicMaterial({ color: "#0B1932", toneMapped: false }));
+  horizonLine.position.set(0, -0.18, -0.006);
+  portG.add(horizonLine);
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2;
     const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.03, 8).rotateX(Math.PI / 2), brass);
@@ -333,6 +354,11 @@ export function buildAllTitanicSets(root: THREE.Group): TitanicSets {
   const { group: lanternPivot, flame: lanternFlame, point: lanternPoint } = buildOilLantern();
   lanternPivot.position.set(0.05, 2.52, -0.35);
   cabinSway.add(lanternPivot);
+
+  // Soft warm bounce light beside Tommy's bunk so wooden toy boat & flat-cap read crisply in B08–B11!
+  const toyBounce = new THREE.PointLight("#FFE0B5", 2.4, 3.2, 1.8);
+  toyBounce.position.set(0.62, 1.15, 0.55);
+  cabinSway.add(toyBounce);
 
   // Tommy's hand-carved wooden toy boat resting snugly on his lower bunk mattress (top y=0.575)!
   const { group: toyBoat, wheels: toyWheels } = buildToyBoat(0.92);

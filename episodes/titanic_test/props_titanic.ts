@@ -112,16 +112,16 @@ export function buildMuseumVitrine(): { group: THREE.Group; watch: THREE.Group }
   B.box(0.84, 0.032, 0.84, darkMetal, 0, 1.77, 0, 0.006);
   g.add(B.done(true));
 
-  // Slanted navy velvet cushion stand inside vitrine
-  const stand = new THREE.Mesh(roundedBox(0.36, 0.14, 0.28, 0.018), velvet);
-  stand.position.set(0, 1.15, -0.02);
-  stand.rotation.x = 0.28;
+  // Slanted navy velvet cushion stand inside vitrine (top edge ~1.22 m)
+  const stand = new THREE.Mesh(roundedBox(0.38, 0.14, 0.30, 0.018), velvet);
+  stand.position.set(0, 1.15, -0.04);
+  stand.rotation.x = 0.24;
   g.add(stand);
 
-  // Hero pocket watch perched cleanly on the velvet cushion
+  // Hero pocket watch perched cleanly ON TOP of velvet cushion (ZERO clipping!)
   const watch = buildPocketWatch(1.0);
-  watch.position.set(0, 1.24, 0.01);
-  watch.rotation.set(-0.52, 0.12, 0.04);
+  watch.position.set(0, 1.335, 0.055);
+  watch.rotation.set(-0.28, 0.10, 0.04);
   g.add(watch);
 
   // Engraved artifact plaque facing viewer
@@ -373,7 +373,7 @@ export function buildNotchedCoin(scale = 1): THREE.Group {
 /** Protagonist's 12-inch rusted iron wrench (for Character Sheet & Props Sheet fidelity). */
 export function buildWrench(scale = 1): THREE.Group {
   const g = new THREE.Group();
-  const iron = new THREE.MeshStandardMaterial({ color: "#58463C", roughness: 0.65, metalness: 0.68 });
+  const iron = new THREE.MeshStandardMaterial({ color: "#6F7884", roughness: 0.42, metalness: 0.78 });
   const B = new Builder();
   B.box(0.32, 0.032, 0.018, iron, 0, 0, 0, 0.006);
   // Open jaw crescent
@@ -509,15 +509,15 @@ export function buildTitanicCutaway(scale = 1): { group: THREE.Group; fracture: 
   scanRing.position.y = 0.04;
   g.add(scanRing);
 
-  // Floating diegetic HUD telemetry cards around blueprint
+  // Floating diegetic HUD telemetry cards spaced clear of masts!
   const cards: [string, string, [number, number, number], string][] = [
-    ["COMP. STATUS", "16 WATERTIGHT", [-2.6, 2.55, 0.9], "#00E5FF"],
-    ["BOILER OUTPUT", "29 ACTIVE (215 PSI)", [0.2, 2.65, -0.8], "#FFAD4A"],
-    ["NORTH ATLANTIC", "WATER TEMP 28°F", [3.1, 2.15, 0.9], "#00E5FF"],
-    ["BOW BREACH RISK", "RIVET 412 MPa", [2.65, -0.45, 1.3], "#FF4B4B"],
+    ["COMP. STATUS", "16 WATERTIGHT", [-3.3, 2.75, 0.95], "#00E5FF"],
+    ["BOILER OUTPUT", "29 ACTIVE · 215 PSI", [0.15, 2.85, -0.5], "#FFAD4A"],
+    ["NORTH ATLANTIC", "WATER TEMP 28°F", [3.65, 2.65, 0.95], "#00E5FF"],
+    ["BOW BREACH RISK", "RIVET 412 MPa", [2.65, -0.55, 1.35], "#FF4B4B"],
   ];
   for (const [t, v, pos, col] of cards) {
-    const c = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.55), hudCardMat(t, v, col));
+    const c = new THREE.Mesh(new THREE.PlaneGeometry(2.25, 0.52), hudCardMat(t, v, col));
     c.position.set(...pos);
     g.add(c);
   }
@@ -547,12 +547,12 @@ export function buildCabinWireframeOverlay(): THREE.Group {
   g.add(shell);
 
   const cards: [string, string, [number, number, number], string][] = [
-    ["AIR PRESSURE", "101.8 kPa", [-0.95, 1.88, -0.55], "#00E5FF"],
-    ["STEEL RIVET STRESS", "412 MPa · MAX", [0.85, 1.82, -0.65], "#FF5252"],
-    ["HULL EXTERIOR", "28°F · NORTH ATL.", [0.0, 2.08, -1.25], "#00E5FF"],
+    ["AIR PRESSURE", "101.8 kPa", [-0.62, 1.62, -0.62], "#00E5FF"],
+    ["RIVET STRESS", "412 MPa · MAX", [0.85, 1.78, -0.65], "#FF5252"],
+    ["HULL EXTERIOR", "28°F · ATLANTIC", [0.0, 2.02, -1.25], "#00E5FF"],
   ];
   for (const [t, v, pos, col] of cards) {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.275), hudCardMat(t, v, col));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.245), hudCardMat(t, v, col));
     m.position.set(...pos);
     g.add(m);
   }

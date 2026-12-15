@@ -99,15 +99,29 @@ export function rivetedCabinWallMat(rx = 2, ry = 1): THREE.MeshStandardMaterial 
     g.fillStyle = "#7D858E"; g.fillRect(0, 695, W, 4);
     gb.fillStyle = "#eee"; g.fillRect(0, 695, W, 18);
 
-    // Peeling paint chips revealing dark slate steel & subtle rust rim
-    for (let i = 0; i < 24; i++) {
-      const cx = R() * W, cy = 80 + R() * 880, pr = 10 + R() * 26;
-      g.fillStyle = "#6E4229";
-      g.beginPath(); g.ellipse(cx, cy, pr * 1.15, pr * 0.55, (R() - 0.5) * 0.5, 0, 6.29); g.fill();
-      g.fillStyle = "#3E4652";
-      g.beginPath(); g.ellipse(cx, cy, pr * 0.85, pr * 0.36, (R() - 0.5) * 0.5, 0, 6.29); g.fill();
-      gb.fillStyle = "#444";
-      gb.beginPath(); gb.ellipse(cx, cy, pr * 0.85, pr * 0.36, (R() - 0.5) * 0.5, 0, 6.29); g.fill();
+    // Authentic irregular peeling paint flakes concentrated near seams & lower dado (NOT polka-dot mid-wall ovals!)
+    for (let i = 0; i < 14; i++) {
+      const seamY = i % 2 === 0 ? 706 : (i % 3 === 0 ? 344 : 980);
+      const cx = R() * W;
+      const cy = seamY + (R() - 0.5) * 44;
+      const pw = 24 + R() * 58;
+      const ph = 8 + R() * 18;
+      const drawJagged = (scale: number, fill: string) => {
+        g.fillStyle = fill;
+        g.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const a = (k / 10) * Math.PI * 2;
+          const rad = 0.65 + R() * 0.55;
+          const px = cx + Math.cos(a) * pw * scale * rad;
+          const py = cy + Math.sin(a) * ph * scale * rad;
+          if (k === 0) g.moveTo(px, py);
+          else g.lineTo(px, py);
+        }
+        g.closePath();
+        g.fill();
+      };
+      drawJagged(1.12, "rgba(110,60,30,0.45)");
+      drawJagged(0.78, "rgba(62,70,82,0.72)");
     }
 
     // Vertical damp condensation streaks (glossy in roughness map!) & soft rust drips
@@ -276,22 +290,22 @@ export function woolBlanketMat(stripeColor = "#753130"): THREE.MeshStandardMater
   });
 }
 
-/** Veined dark slate-navy museum marble floor. */
+/** Veined dark slate-navy museum marble floor (brightened slightly so ambient floor detail reads cleanly!). */
 export function museumMarbleMat(): THREE.MeshStandardMaterial {
   return onceMat("museum_marble", () => {
     const W = 1024, H = 1024, R = rnd(2025);
     const c = mkCanvas(W, H), g = c.getContext("2d")!;
-    g.fillStyle = "#1F2633"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#2E3B52"; g.fillRect(0, 0, W, H);
     // Subtle tile grid
-    g.strokeStyle = "rgba(85,105,135,0.28)"; g.lineWidth = 3;
+    g.strokeStyle = "rgba(120,145,180,0.34)"; g.lineWidth = 3;
     for (let i = 0; i <= 4; i++) {
       g.beginPath(); g.moveTo(i * 256, 0); g.lineTo(i * 256, H); g.stroke();
       g.beginPath(); g.moveTo(0, i * 256); g.lineTo(W, i * 256); g.stroke();
     }
     // Delicate pale marble veins
-    for (let v = 0; v < 28; v++) {
-      g.strokeStyle = `rgba(175,195,220,${0.05 + R() * 0.09})`;
-      g.lineWidth = 1 + R() * 3;
+    for (let v = 0; v < 34; v++) {
+      g.strokeStyle = `rgba(195,215,240,${0.08 + R() * 0.12})`;
+      g.lineWidth = 1.5 + R() * 3;
       let x = R() * W, y = R() * H;
       g.beginPath(); g.moveTo(x, y);
       for (let s = 0; s < 14; s++) {
@@ -303,25 +317,25 @@ export function museumMarbleMat(): THREE.MeshStandardMaterial {
     return new THREE.MeshStandardMaterial({
       map: mkTex(c, true, 4, 4),
       roughness: 0.24,
-      metalness: 0.12,
+      metalness: 0.14,
     });
   });
 }
 
-/** Brushed antique tarnished brass PBR material. */
+/** Brushed antique tarnished brass PBR material (subtle micro-grain, never loud wood stripes!). */
 export function tarnishedBrassMat(color = "#B99147"): THREE.MeshStandardMaterial {
   return onceMat(`brass_${color}`, () => {
     const W = 256, H = 256, R = rnd(77);
     const c = mkCanvas(W, H), g = c.getContext("2d")!;
     g.fillStyle = color; g.fillRect(0, 0, W, H);
-    for (let i = 0; i < 160; i++) {
-      g.fillStyle = R() < 0.5 ? "rgba(55,40,16,0.12)" : "rgba(255,235,175,0.12)";
+    for (let i = 0; i < 90; i++) {
+      g.fillStyle = R() < 0.5 ? "rgba(55,40,16,0.045)" : "rgba(255,235,175,0.055)";
       g.fillRect(0, R() * H, W, 1 + R() * 2);
     }
     return new THREE.MeshStandardMaterial({
       map: mkTex(c, true, 1, 1),
-      roughness: 0.36,
-      metalness: 0.72,
+      roughness: 0.32,
+      metalness: 0.76,
     });
   });
 }
@@ -551,20 +565,20 @@ export function coinFaceMat(): THREE.MeshStandardMaterial {
   });
 }
 
-/** Crisp HUD telemetry plaque for #00E5FF IQ scan overlays (diegetic holographic readout). */
+/** Crisp HUD telemetry plaque for #00E5FF IQ scan overlays (wide padding so ZERO right-edge clipping!). */
 export function hudCardMat(title: string, value: string, accent = "#00E5FF"): THREE.MeshBasicMaterial {
   return onceMat(`hud_${title}_${value}_${accent}`, () => {
-    const W = 512, H = 148;
+    const W = 640, H = 148;
     const c = mkCanvas(W, H), g = c.getContext("2d")!;
-    g.fillStyle = "rgba(8,22,40,0.78)";
+    g.fillStyle = "rgba(8,22,40,0.82)";
     g.fillRect(0, 0, W, H);
     g.strokeStyle = accent; g.lineWidth = 5;
     g.strokeRect(4, 4, W - 8, H - 8);
     g.fillStyle = accent;
     g.fillRect(4, 4, 16, H - 8);
-    g.font = "bold 28px monospace"; g.textAlign = "left"; g.textBaseline = "middle";
-    g.fillStyle = "#B8EFFF"; g.fillText(title, 36, 48);
-    g.font = "bold 46px monospace"; g.fillStyle = "#FFFFFF";
+    g.font = "bold 26px monospace"; g.textAlign = "left"; g.textBaseline = "middle";
+    g.fillStyle = "#B8EFFF"; g.fillText(title, 36, 46);
+    g.font = "bold 40px monospace"; g.fillStyle = "#FFFFFF";
     g.fillText(value, 36, 102);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
