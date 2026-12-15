@@ -110,7 +110,8 @@ const hud_shots = tl.KEY_SCENES.map((sk) => ({
 // Verify 3-map PBR flags directly from materials_full.ts
 const has3Maps = (fnName) => {
   const idx = matsSrc.indexOf(`function ${fnName}`);
-  const slice = idx >= 0 ? matsSrc.slice(idx, idx + 2200) : "";
+  const endIdx = idx >= 0 ? matsSrc.indexOf("\nexport ", idx + 10) : -1;
+  const slice = idx >= 0 ? matsSrc.slice(idx, endIdx >= 0 ? endIdx : matsSrc.length) : "";
   return {
     has_albedo_map: slice.includes("map: mkTex"),
     has_bump_or_normal: slice.includes("bumpMap: mkTex"),

@@ -274,7 +274,7 @@ export const KEY_SCENES: SceneKey[] = [
     id: "S29", sheet: 2, tSec: 672, label: "Coin SOS on Oarlock", place: "ocean",
     pos: [0.65, 1.35, 3.15], target: [0.1, 0.58, 0.0], fov: 44, dofPx: 4,
     chars: [{ id: "protagonist", x: -0.15, y: 0.08, z: 0.0, expr: "exhausted_breath", handR: "grip", prop: "coin" }],
-    popups: [{ text: "SOS · · · — — — · · ·", x: 56, y: 24, color: "#00E5FF" }],
+    popups: [{ text: "SOS ··· ——— ···", x: 56, y: 24, color: "#00E5FF" }],
     subtitle: "Three short, three long, three short against the brass oarlock.",
   },
   {
