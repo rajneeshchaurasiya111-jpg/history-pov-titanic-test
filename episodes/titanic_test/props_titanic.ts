@@ -547,12 +547,12 @@ export function buildCabinWireframeOverlay(): THREE.Group {
   g.add(shell);
 
   const cards: [string, string, [number, number, number], string][] = [
-    ["AIR PRESSURE", "101.8 kPa", [-0.62, 1.62, -0.62], "#00E5FF"],
+    ["AIR PRESSURE", "101.8 kPa", [-0.14, 1.54, -0.82], "#00E5FF"],
     ["RIVET STRESS", "412 MPa · MAX", [0.85, 1.78, -0.65], "#FF5252"],
-    ["HULL EXTERIOR", "28°F · ATLANTIC", [0.0, 2.02, -1.25], "#00E5FF"],
+    ["HULL EXTERIOR", "28°F · ATLANTIC", [-0.32, 1.94, -1.35], "#00E5FF"],
   ];
   for (const [t, v, pos, col] of cards) {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.245), hudCardMat(t, v, col));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.215), hudCardMat(t, v, col));
     m.position.set(...pos);
     g.add(m);
   }

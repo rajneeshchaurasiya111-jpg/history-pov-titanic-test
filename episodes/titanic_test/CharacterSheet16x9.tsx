@@ -46,21 +46,21 @@ const InnerSheet: React.FC = () => {
     ledge.position.set(0, 1.09, -0.1);
     scene.add(ledge);
 
-    // Opaque studio crop masks so bust legs stay strictly hidden behind clean band edges!
+    // Opaque studio crop masks cleanly below bust chins (head_D = hips_D + 1.535!)
     const maskMat = new THREE.MeshBasicMaterial({ color: "#18253D" });
-    const midMask = new THREE.Mesh(new THREE.PlaneGeometry(22, 4.4), maskMat);
-    midMask.position.set(0, -3.05, 0.45);
+    const midMask = new THREE.Mesh(new THREE.PlaneGeometry(24, 5.2), maskMat);
+    midMask.position.set(0, -3.58, 0.45); // top edge at world y = -0.98 m (right below Protagonist chin -0.88 m!)
     scene.add(midMask);
 
-    const botMask = new THREE.Mesh(new THREE.PlaneGeometry(22, 3.0), maskMat);
-    botMask.position.set(0, -5.05, 1.35);
+    const botMask = new THREE.Mesh(new THREE.PlaneGeometry(24, 3.0), maskMat);
+    botMask.position.set(0, -4.92, 1.35); // top edge at world y = -3.42 m (right below Tommy chin -3.26 m!)
     scene.add(botMask);
 
-    // Crisp horizontal cyan divider bars
-    for (const [dy, dz] of [[0.92, 0.25], [-1.26, 0.65], [-3.54, 1.45]] as const) {
+    // Crisp horizontal cyan divider bars BELOW each row of labels!
+    for (const [dy, dz] of [[0.92, 0.25], [-1.52, 0.65], [-3.98, 1.45]] as const) {
       const rule = new THREE.Mesh(
         new THREE.PlaneGeometry(18.0, 0.03),
-        new THREE.MeshBasicMaterial({ color: "#00E5FF", transparent: true, opacity: 0.5, toneMapped: false })
+        new THREE.MeshBasicMaterial({ color: "#00E5FF", transparent: true, opacity: 0.52, toneMapped: false })
       );
       rule.position.set(0, dy, dz);
       scene.add(rule);
@@ -121,37 +121,37 @@ const InnerSheet: React.FC = () => {
     }));
     add(buildTitanicCharacter(TOMMY, neutralStand(8.1, 1.6, Math.PI, TOMMY_FACES.wideAwake), env));
 
-    // --- MIDDLE ROW: 6 Protagonist Expressions (busts centered around world y = -0.20 m, cut clean at -0.85 m!) ---
+    // --- MIDDLE ROW: 6 Protagonist Expressions (hips=-2.25 => head=-0.715 D => world y=-0.515 m!) ---
     const pKeys = ["shockO", "disoriented", "observant", "focus", "coinIntrigue", "iqScan"] as const;
     pKeys.forEach((k, i) => {
       const ex = -8.75 + i * 3.5;
       const g = buildTitanicCharacter(PROTAGONIST, {
-        hips: [ex, -3.15, 0],
+        hips: [ex, -2.25, 0],
         turn: 0.12,
         head: { turn: 0.12 },
-        footR: { p: [ex - 0.15, -4.4, 0], heading: 0.1 },
-        footL: { p: [ex + 0.15, -4.4, 0], heading: 0.1 },
-        handR: [ex - 0.45, -2.8, 0.1],
-        handL: [ex + 0.45, -2.8, 0.1],
+        footR: { p: [ex - 0.15, -3.5, 0], heading: 0.1 },
+        footL: { p: [ex + 0.15, -3.5, 0], heading: 0.1 },
+        handR: [ex - 0.45, -1.9, 0.1],
+        handL: [ex + 0.45, -1.9, 0.1],
         face: PROTAGONIST_FACES[k],
-      }, { ...env, ground: -4.45, shadowStrength: 0 }, { iqGlow: k === "iqScan" ? 1.0 : 0 });
+      }, { ...env, ground: -3.55, shadowStrength: 0 }, { iqGlow: k === "iqScan" ? 1.0 : 0 });
       add(g);
     });
 
-    // --- BOTTOM ROW: 6 Tommy Expressions (placed at z=1.1 local -> 0.79 world, cleanly in front of midMask & above botMask!) ---
+    // --- BOTTOM ROW: 6 Tommy Expressions (hips=-5.55 => head=-4.015 D => world y=-2.89 m, z=1.15 local!) ---
     const tKeys = ["wideAwake", "timidWhisper", "shyHopeful", "shivering", "aweToy", "blinkMid"] as const;
     tKeys.forEach((k, i) => {
       const ex = -8.35 + i * 3.34;
       const g = buildTitanicCharacter(TOMMY, {
-        hips: [ex, -6.55, 1.15],
+        hips: [ex, -5.55, 1.15],
         turn: -0.08,
         head: { turn: -0.08 },
-        footR: { p: [ex - 0.15, -7.8, 1.15], heading: -0.08 },
-        footL: { p: [ex + 0.15, -7.8, 1.15], heading: -0.08 },
-        handR: [ex - 0.45, -6.2, 1.25],
-        handL: [ex + 0.45, -6.2, 1.25],
+        footR: { p: [ex - 0.15, -6.8, 1.15], heading: -0.08 },
+        footL: { p: [ex + 0.15, -6.8, 1.15], heading: -0.08 },
+        handR: [ex - 0.45, -5.2, 1.25],
+        handL: [ex + 0.45, -5.2, 1.25],
         face: TOMMY_FACES[k],
-      }, { ...env, ground: -7.85, shadowStrength: 0 });
+      }, { ...env, ground: -6.85, shadowStrength: 0 });
       g.scale.setScalar(1.0);
       g.position.set(0, 0, 0);
       add(g);
@@ -197,20 +197,20 @@ export const CharacterSheet16x9: React.FC = () => (
       <span>TOMMY (AGE 8 · 0.72x): Front / 3/4 (Toy Boat) / Back — Navy Knit + Flat-Cap</span>
     </div>
 
-    {/* Middle band header + labels safely below cropped bust collars */}
-    <div style={{ position: "absolute", top: 454, left: 48, color: "#00E5FF", fontFamily: "monospace", fontSize: 15, fontWeight: 700 }}>
+    {/* Middle band header + labels safely below Protagonist cropped chin band (y=-0.98m => ~638px!) */}
+    <div style={{ position: "absolute", top: 458, left: 48, color: "#00E5FF", fontFamily: "monospace", fontSize: 15, fontWeight: 700 }}>
       PROTAGONIST EXPRESSIONS (6 OF 6):
     </div>
-    <div style={{ position: "absolute", top: 626, left: 40, width: 1840, display: "flex", justifyContent: "space-around", color: "#E6F1FF", fontFamily: "monospace", fontSize: 16 }}>
-      {PROTAG_LABELS.map((l) => <span key={l} style={{ width: 255, textAlign: "center", background: "rgba(10,18,34,0.82)", padding: "4px 6px", borderRadius: 4, border: "1px solid rgba(0,229,255,0.22)" }}>{l}</span>)}
+    <div style={{ position: "absolute", top: 648, left: 40, width: 1840, display: "flex", justifyContent: "space-around", color: "#E6F1FF", fontFamily: "monospace", fontSize: 16 }}>
+      {PROTAG_LABELS.map((l) => <span key={l} style={{ width: 255, textAlign: "center", background: "rgba(10,18,34,0.86)", padding: "4px 6px", borderRadius: 4, border: "1px solid rgba(0,229,255,0.28)" }}>{l}</span>)}
     </div>
 
-    {/* Bottom band header + labels safely below Tommy's cropped chin band */}
-    <div style={{ position: "absolute", top: 682, left: 48, color: "#70C5FF", fontFamily: "monospace", fontSize: 15, fontWeight: 700 }}>
+    {/* Bottom band header + labels safely below Tommy's cropped chin band (y=-3.42m => ~920px!) */}
+    <div style={{ position: "absolute", top: 704, left: 48, color: "#70C5FF", fontFamily: "monospace", fontSize: 15, fontWeight: 700 }}>
       TOMMY EXPRESSIONS (6 OF 6 + SCULPTED TWEED FLAT-CAP):
     </div>
     <div style={{ position: "absolute", top: 928, left: 40, width: 1840, display: "flex", justifyContent: "space-around", color: "#E6F1FF", fontFamily: "monospace", fontSize: 16 }}>
-      {TOMMY_LABELS.map((l) => <span key={l} style={{ width: 255, textAlign: "center", background: "rgba(10,18,34,0.82)", padding: "4px 6px", borderRadius: 4, border: "1px solid rgba(112,197,255,0.25)" }}>{l}</span>)}
+      {TOMMY_LABELS.map((l) => <span key={l} style={{ width: 255, textAlign: "center", background: "rgba(10,18,34,0.86)", padding: "4px 6px", borderRadius: 4, border: "1px solid rgba(112,197,255,0.28)" }}>{l}</span>)}
     </div>
   </AbsoluteFill>
 );
