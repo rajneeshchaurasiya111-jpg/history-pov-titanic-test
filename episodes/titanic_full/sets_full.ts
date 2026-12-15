@@ -61,11 +61,13 @@ export interface FullSets {
   animatedSkies: THREE.Mesh[];
   cabinWire: THREE.Group;
   cutawayObj: THREE.Group;
+  spinCoin: THREE.Group;
 }
 
 export function buildAllFullSets(root: THREE.Group): FullSets {
   const animatedOceans: THREE.Mesh[] = [];
   const animatedSkies: THREE.Mesh[] = [];
+  let coinRef = new THREE.Group();
   const groups = {} as Record<FullPlace, THREE.Group>;
   const mk = (p: FullPlace) => { const g = new THREE.Group(); g.position.x = PLACE_X[p]; root.add(g); groups[p] = g; return g; };
 
@@ -152,9 +154,10 @@ export function buildAllFullSets(root: THREE.Group): FullSets {
     pBacking.position.set(-0.56, 1.62, -2.18); animatedOceans.push(pBacking); g.add(pBacking);
 
     const wash = buildWashbasinAndCalendar(); wash.position.set(0.32, 0, -2.18); g.add(wash);
-    const toy = buildToyBoat(0.95); toy.position.set(1.18, 0.54, 0.06); toy.rotation.y = -0.58; g.add(toy);
+    const toy = buildToyBoat(0.95); toy.position.set(1.48, 0.54, -0.18); toy.rotation.y = -0.58; g.add(toy);
     const stool = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.16, 0.42), dampDeckWoodMat()); stool.position.set(0.88, 0.08, -0.28); g.add(stool);
-    const coin = buildNotchedCoin(1.45); coin.position.set(-0.62, 1.38, 0.34); coin.name = "spinCoin"; g.add(coin);
+    const coin = buildNotchedCoin(0.62); coin.position.set(-0.56, 1.44, 0.28); coin.rotation.set(0.08, 0.25, -0.12); coin.name = "spinCoin"; coin.visible = false; g.add(coin);
+    coinRef = coin;
 
     const lan = new THREE.PointLight("#FFB868", 8.5, 6.5, 1.5); lan.position.set(0, 2.28, -0.2); g.add(lan);
     const rim = new THREE.PointLight("#7BB6FF", 5.5, 5.5, 1.6); rim.position.set(-0.56, 1.62, -1.72); g.add(rim);
@@ -174,11 +177,20 @@ export function buildAllFullSets(root: THREE.Group): FullSets {
     }
     const back = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.85), darkRivetedIronMat(2, 1, "#2A3240"));
     back.position.set(0, 1.425, -9.8); g.add(back);
+    // D5 FIX: Solid riveted corridor ceiling (NO open night sky peeking above steel gate!)
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 16).rotateX(Math.PI / 2), darkRivetedIronMat(2, 5, "#313B4B"));
+    ceil.position.set(0, 2.85, -2); g.add(ceil);
     const B = new Builder();
     const steel = darkRivetedIronMat(1, 2, "#39424E");
     for (let bx = -1.8; bx <= 1.8; bx += 0.24) B.cyl(0.025, 2.6, steel, bx, 1.3, -2.5, [0, 0, 0], 8);
     B.box(3.8, 0.08, 0.08, steel, 0, 1.05, -2.5, 0.01);
     B.box(3.8, 0.08, 0.08, steel, 0, 2.35, -2.5, 0.01);
+    // Overhead bulkhead lamp fixtures
+    const bulbMat = new THREE.MeshBasicMaterial({ color: "#FFE6AE", toneMapped: false });
+    for (const lz of [-0.6, -4.4]) {
+      B.cyl(0.14, 0.08, steel, 0, 2.81, lz, [0, 0, 0], 14);
+      B.ball(0.08, bulbMat, 0, 2.74, lz);
+    }
     g.add(B.done(true));
     const clk = buildCorridorClock(11, 3, "11:03"); clk.position.set(-1.35, 2.02, -2.42); g.add(clk);
     const l1 = new THREE.PointLight("#FFCA82", 8.5, 9, 1.5); l1.position.set(0, 2.45, -1.2); g.add(l1);
@@ -198,7 +210,15 @@ export function buildAllFullSets(root: THREE.Group): FullSets {
     B.box(0.08, 0.08, 22, rail, 3.15, 1.05, 0, 0.01);
     for (let rz = -9; rz <= 9; rz += 2.2) B.cyl(0.04, 1.05, rail, 3.15, 0.525, rz, [0, 0, 0], 8);
     g.add(B.done(true));
+    // D7 FIX: Twin white Harland & Wolff steel davits + ropes holding boat cleanly to deck!
     const dBoat = buildLifeboat(0.85); dBoat.position.set(2.35, 1.35, -3.5); dBoat.rotation.y = Math.PI / 2; g.add(dBoat);
+    const davitMat = new THREE.MeshStandardMaterial({ color: "#EAE6DF", roughness: 0.45 });
+    const ropeMat = new THREE.MeshStandardMaterial({ color: "#C2AA7B", roughness: 0.92 });
+    for (const dz of [-4.75, -2.25]) {
+      const arm = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(3.05, 0.0, dz), new THREE.Vector3(3.02, 2.35, dz), new THREE.Vector3(2.38, 2.75, dz)]), 16, 0.065, 8, false);
+      g.add(new THREE.Mesh(arm, davitMat));
+      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.15, 6), ropeMat).translateX(2.38).translateY(2.22).translateZ(dz));
+    }
     g.add(new THREE.PointLight("#FFCF8A", 7, 10, 1.4).translateX(-1.5).translateY(2.6));
     g.add(new THREE.PointLight("#8EC2FF", 9, 25, 1.1).translateX(4).translateY(5).translateZ(-4));
   }
@@ -234,11 +254,15 @@ export function buildAllFullSets(root: THREE.Group): FullSets {
     for (let bx = -2.0; bx <= 2.0; bx += 0.26) B.cyl(0.03, 2.7, iron, bx, 1.35, -0.75, [0, 0, 0], 10);
     B.cyl(0.055, 4.8, brassMat("#C97C46"), 0, 2.18, -0.75, [0, 0, Math.PI / 2], 14);
     g.add(B.done(true));
-    const jet = new THREE.Mesh(new THREE.ConeGeometry(0.24, 1.05, 14), new THREE.MeshBasicMaterial({ color: "#E6F4FF", transparent: true, opacity: 0.42, depthWrite: false }));
-    jet.position.set(0.35, 1.65, -0.75); jet.rotation.z = 0.2; g.add(jet);
+    // D8 FIX: Soft layered steam cloud puffs (NO flat white triangle cone!) + strong moody lighting!
+    const puffMat = new THREE.MeshBasicMaterial({ color: "#DCEEFF", transparent: true, opacity: 0.28, depthWrite: false });
+    for (const [px, py, pz, rr] of [[0.35, 2.02, -0.72, 0.14], [0.42, 1.84, -0.68, 0.22], [0.54, 1.66, -0.62, 0.29], [0.68, 1.48, -0.58, 0.34]] as const) {
+      g.add(new THREE.Mesh(new THREE.SphereGeometry(rr, 12, 10), puffMat).translateX(px).translateY(py).translateZ(pz));
+    }
     const flood = buildAnimatedOceanPlane(5.0, 5.0, false); flood.position.y = 0.36; animatedOceans.push(flood); g.add(flood);
-    g.add(new THREE.PointLight("#FFAA58", 7.5, 7, 1.5).translateX(-0.9).translateY(2.3).translateZ(0.4));
-    g.add(new THREE.PointLight("#6CA8FF", 5.5, 7, 1.5).translateX(0.9).translateY(1.3).translateZ(-0.2));
+    g.add(new THREE.PointLight("#FFBD72", 22, 10, 1.2).translateX(-0.9).translateY(2.35).translateZ(0.6));
+    g.add(new THREE.PointLight("#8EC5FF", 16, 10, 1.2).translateX(1.1).translateY(1.55).translateZ(0.2));
+    g.add(new THREE.PointLight("#FFD28E", 10, 8, 1.3).translateX(0.0).translateY(1.5).translateZ(-1.6));
   }
 
   // 8. 3RD-CLASS LOUNGE (12:45 AM tilting floor + oak bench!)
@@ -262,8 +286,18 @@ export function buildAllFullSets(root: THREE.Group): FullSets {
     // Colossal leaning 40-ton forward iron funnel with black White Star cap band!
     const funnel = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.25, 6.5, 22), new THREE.MeshStandardMaterial({ color: "#C9934F", roughness: 0.6 }));
     funnel.position.set(-2.4, 3.4, -3.5); funnel.rotation.z = -0.45; g.add(funnel);
+    // D9 FIX: Riveted iron funnel seam bands + steel guy-wires + twin davit arms for lifeboat!
+    const bandMat = new THREE.MeshStandardMaterial({ color: "#2D333C", roughness: 0.55, metalness: 0.65 });
+    for (const dy of [-1.4, 0.2, 1.7]) {
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(1.22 - dy * 0.02, 1.24 - dy * 0.02, 0.14, 22), bandMat);
+      band.position.set(-2.4 + Math.sin(0.45) * dy, 3.4 + Math.cos(0.45) * dy, -3.5);
+      band.rotation.z = -0.45; g.add(band);
+    }
     const fCap = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.14, 1.25, 22), new THREE.MeshStandardMaterial({ color: "#151820", roughness: 0.65 }));
     fCap.position.set(-3.55, 5.85, -3.5); fCap.rotation.z = -0.45; g.add(fCap);
+    for (const dz of [-2.4, -0.4]) {
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(2.85, 0.0, dz), new THREE.Vector3(2.75, 2.2, dz), new THREE.Vector3(1.5, 2.55, dz)]), 14, 0.06, 8, false), new THREE.MeshStandardMaterial({ color: "#E6E2D8", roughness: 0.5 })));
+    }
     // Frayed davit hemp rope linking davit arm down to boat
     const rope = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0.4, 2.8, -0.4), new THREE.Vector3(0.55, 1.9, -0.85), new THREE.Vector3(0.75, 1.2, -1.2)]), 16, 0.025, 8, false), new THREE.MeshStandardMaterial({ color: "#B89A68", roughness: 0.96 }));
     g.add(rope);
@@ -282,7 +316,8 @@ export function buildAllFullSets(root: THREE.Group): FullSets {
     const ocean = buildAnimatedOceanPlane(180, 180, false); animatedOceans.push(ocean); g.add(ocean);
     const berg = buildIceberg(1.1); berg.position.set(-14, -0.5, -24); g.add(berg);
     const cut = buildTitanicCutaway(1.15); cut.position.set(0, 0.35, -3.5); cut.rotation.z = 0.22; g.add(cut);
-    g.add(new THREE.PointLight("#60DFFF", 11, 28, 1.1).translateY(4.5).translateZ(4));
+    g.add(new THREE.PointLight("#78E4FF", 18, 36, 1.0).translateY(5.5).translateZ(5));
+    g.add(new THREE.PointLight("#B2D2FF", 12, 32, 1.1).translateX(-8).translateY(6).translateZ(-6));
   }
 
   // 11. OPEN OCEAN RESCUE (Mahogany Wardrobe Door + Oarlock + Lifeboat 14!)
@@ -292,8 +327,8 @@ export function buildAllFullSets(root: THREE.Group): FullSets {
     const ocean = buildAnimatedOceanPlane(180, 180, false); animatedOceans.push(ocean); g.add(ocean);
     const door = buildMahoganyDoor(); door.position.set(0, 0.05, 0); g.add(door);
     const lb = buildLifeboat(0.95); lb.position.set(4.6, 0.02, -4.5); lb.rotation.y = 0.55; g.add(lb);
-    g.add(new THREE.PointLight("#92C5FF", 9, 24, 1.1).translateX(2).translateY(5).translateZ(3));
-    g.add(new THREE.PointLight("#FFD27D", 7, 14, 1.3).translateX(4.2).translateY(1.8).translateZ(-3.8));
+    g.add(new THREE.PointLight("#A8D2FF", 18, 30, 1.0).translateX(1.5).translateY(5.5).translateZ(4));
+    g.add(new THREE.PointLight("#FFD27D", 14, 18, 1.2).translateX(4.2).translateY(1.8).translateZ(-3.8));
   }
 
   // 12. CARPATHIA GOLDEN SUNRISE (Statue of Liberty silhouette + Tommy reunion + Coin!)
@@ -307,14 +342,24 @@ export function buildAllFullSets(root: THREE.Group): FullSets {
     B.box(12, 0.08, 0.08, rail, 0, 1.02, -3.85, 0.01);
     for (let rx = -5; rx <= 5; rx += 2) B.cyl(0.04, 1.02, rail, rx, 0.51, -3.85, [0, 0, 0], 8);
     g.add(B.done(true));
-    // Statue of Liberty silhouette with crown spikes & glowing torch on golden sunrise horizon!
-    const lib = new THREE.Group(); lib.position.set(-4.5, -1.6, -24);
+    // D10 FIX: Connected sculptural Statue of Liberty silhouette (NO detached floating arm!)
+    const lib = new THREE.Group(); lib.position.set(-4.5, -2.2, -24);
     const lMat = new THREE.MeshBasicMaterial({ color: "#2D4259" });
-    lib.add(new THREE.Mesh(new THREE.BoxGeometry(1.9, 3.2, 1.9), lMat).translateY(1.6));
-    lib.add(new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.4, 2.3), lMat).translateY(3.2));
-    lib.add(new THREE.Mesh(new THREE.ConeGeometry(0.95, 3.8, 8), lMat).translateY(5.1));
-    lib.add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 2.4, 8), lMat).translateX(0.95).translateY(6.8).rotateZ(-0.22));
-    lib.add(new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), new THREE.MeshBasicMaterial({ color: "#FFE29A", toneMapped: false })).translateX(1.22).translateY(8.1));
+    lib.add(new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.2, 3.8), lMat).translateY(0.6)); // Liberty Island base
+    lib.add(new THREE.Mesh(new THREE.BoxGeometry(2.1, 3.4, 2.1), lMat).translateY(2.8)); // granite pedestal
+    lib.add(new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.35, 2.5), lMat).translateY(4.5)); // observation gallery
+    lib.add(new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.92, 3.6, 10), lMat).translateY(6.4)); // draped robe body
+    lib.add(new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 10), lMat).translateY(8.5)); // head
+    // 7-ray crown spikes
+    for (let i = -3; i <= 3; i++) {
+      const a = i * 0.34;
+      lib.add(new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.65, 5), lMat).translateX(Math.sin(a) * 0.55).translateY(8.75 + Math.cos(a) * 0.25).rotateZ(-a));
+    }
+    // Connected raised right arm emerging straight from shoulder (x=0.38, y=7.6) up to torch!
+    const armCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0.38, 7.6, 0), new THREE.Vector3(0.82, 8.6, 0), new THREE.Vector3(1.12, 9.7, 0)]);
+    lib.add(new THREE.Mesh(new THREE.TubeGeometry(armCurve, 10, 0.17, 8, false), lMat));
+    lib.add(new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.14, 0.35, 10), lMat).translateX(1.12).translateY(9.82)); // torch cup
+    lib.add(new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 10), new THREE.MeshBasicMaterial({ color: "#FFE8A8", toneMapped: false })).translateX(1.12).translateY(10.18)); // glowing flame
     g.add(lib);
     g.add(new THREE.PointLight("#FFD18C", 12, 26, 1.1).translateX(-4).translateY(6).translateZ(-6));
     g.add(new THREE.PointLight("#FFE4B8", 6, 16, 1.3).translateX(2).translateY(3).translateZ(3));
@@ -324,5 +369,5 @@ export function buildAllFullSets(root: THREE.Group): FullSets {
   cutawayObj.visible = false;
   groups.stern.add(cutawayObj);
 
-  return { groups, animatedOceans, animatedSkies, cabinWire, cutawayObj };
+  return { groups, animatedOceans, animatedSkies, cabinWire, cutawayObj, spinCoin: coinRef };
 }

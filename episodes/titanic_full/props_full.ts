@@ -66,20 +66,20 @@ export function buildAnimatedOceanPlane(w = 180, h = 180, sunset = false): THREE
   return m;
 }
 
-/** Jagged faceted North Atlantic iceberg lit cool cyan-blue by moonlight. */
+/** Jagged craggy faceted North Atlantic iceberg spires lit cool cyan-blue by moonlight (no blobby sphere!). */
 export function buildIceberg(scale = 1): THREE.Group {
   const g = new THREE.Group();
-  const iceMat = new THREE.MeshStandardMaterial({ color: "#9CC5E8", roughness: 0.34, metalness: 0.08, flatShading: true });
-  const main = new THREE.Mesh(new THREE.DodecahedronGeometry(3.8, 1), iceMat);
-  main.scale.set(1.6, 2.1, 1.0);
-  main.position.y = 2.4;
-  const peak = new THREE.Mesh(new THREE.ConeGeometry(2.8, 7.6, 7), iceMat);
-  peak.position.set(1.6, 4.4, -0.4);
-  peak.rotation.z = -0.14;
-  const shelf = new THREE.Mesh(new THREE.DodecahedronGeometry(2.6, 0), iceMat);
-  shelf.scale.set(1.9, 0.65, 1.2);
-  shelf.position.set(-3.2, 0.9, 1.1);
-  g.add(main, peak, shelf);
+  const iceMat = new THREE.MeshStandardMaterial({ color: "#A8D0F2", roughness: 0.36, metalness: 0.08, flatShading: true });
+  const iceDark = new THREE.MeshStandardMaterial({ color: "#547FA8", roughness: 0.45, metalness: 0.1, flatShading: true });
+  const spire1 = new THREE.Mesh(new THREE.ConeGeometry(4.2, 9.5, 6), iceMat);
+  spire1.scale.set(1.4, 1.0, 0.85); spire1.position.set(0, 3.8, 0); spire1.rotation.set(0.05, 0.4, -0.14);
+  const spire2 = new THREE.Mesh(new THREE.ConeGeometry(3.2, 6.8, 5), iceDark);
+  spire2.scale.set(1.2, 1.0, 0.9); spire2.position.set(3.4, 2.7, 0.6); spire2.rotation.set(-0.08, 1.1, 0.22);
+  const spire3 = new THREE.Mesh(new THREE.ConeGeometry(3.5, 5.4, 6), iceMat);
+  spire3.scale.set(1.5, 1.0, 0.8); spire3.position.set(-3.6, 2.1, -0.5); spire3.rotation.set(0.04, 0.2, 0.28);
+  const ridge = new THREE.Mesh(new THREE.BoxGeometry(10.5, 2.6, 4.2), iceDark);
+  ridge.position.set(0, 0.9, 0.4); ridge.rotation.y = 0.15;
+  g.add(spire1, spire2, spire3, ridge);
   g.scale.setScalar(scale);
   return g;
 }
@@ -147,7 +147,7 @@ export function buildMuseumVitrine(): THREE.Group {
   stand.position.set(0, 1.15, -0.04); stand.rotation.x = 0.24; g.add(stand);
 
   const watch = buildPocketWatch(1.0);
-  watch.position.set(0, 1.335, 0.055); watch.rotation.set(-0.28, 0.1, 0.04); g.add(watch);
+  watch.position.set(0, 1.375, 0.055); watch.rotation.set(-0.24, 0.1, 0.04); g.add(watch);
 
   const glassBox = new THREE.Mesh(
     new THREE.BoxGeometry(0.8, 0.66, 0.8),
@@ -228,10 +228,15 @@ export function buildNotchedCoin(scale = 1): THREE.Group {
   sh.lineTo(R * 0.62, R * 0.14);
   sh.closePath();
   const coinGeo = new THREE.ExtrudeGeometry(sh, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.002, bevelSegments: 2 });
-  const rim = new THREE.Mesh(coinGeo, brassMat("#C89B44"));
+  const rim = new THREE.Mesh(coinGeo, brassMat("#E0B24C"));
   rim.position.z = -0.006; g.add(rim);
-  const f1 = new THREE.Mesh(new THREE.ShapeGeometry(sh), coinFaceMat());
+  const fMat = coinFaceMat().clone();
+  fMat.emissive = new THREE.Color("#4A340E");
+  fMat.emissiveIntensity = 0.55;
+  const f1 = new THREE.Mesh(new THREE.ShapeGeometry(sh), fMat);
   f1.position.z = 0.0085; g.add(f1);
+  const f2 = new THREE.Mesh(new THREE.ShapeGeometry(sh), fMat);
+  f2.rotation.y = Math.PI; f2.position.z = -0.0085; g.add(f2);
   g.scale.setScalar(scale);
   return g;
 }

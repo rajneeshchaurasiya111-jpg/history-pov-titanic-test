@@ -428,21 +428,32 @@ export function drawCharacterV4Canvas(opts: CharRenderOpts): HTMLCanvasElement {
 
   // Subtle tapered jaw oval (sharper & sleeker than pirate round egg!)
   ctx.save();
-  ctx.fillStyle = opts.panicFlush && opts.panicFlush > 0.3 ? "#F2565B" : p.skin;
+  const faceFill = opts.panicFlush && opts.panicFlush > 0.6
+    ? "#F2565B"
+    : opts.panicFlush && opts.panicFlush > 0.2
+      ? "#F6A6A2"
+      : p.skin;
+  ctx.fillStyle = faceFill;
   ctx.strokeStyle = INK_HEX;
   ctx.lineWidth = 9;
-  ctx.beginPath();
-  ctx.moveTo(cx - rx, hy - 14);
-  ctx.bezierCurveTo(cx - rx, hy - ry * 1.08, cx + rx, hy - ry * 1.08, cx + rx, hy - 14);
-  ctx.bezierCurveTo(cx + rx * 0.96, hy + ry * 0.65, cx + rx * 0.45, hy + ry, cx, hy + ry);
-  ctx.bezierCurveTo(cx - rx * 0.45, hy + ry, cx - rx * 0.96, hy + ry * 0.65, cx - rx, hy - 14);
-  ctx.closePath();
+  const traceHead = () => {
+    ctx.beginPath();
+    ctx.moveTo(cx - rx, hy - 14);
+    ctx.bezierCurveTo(cx - rx, hy - ry * 1.08, cx + rx, hy - ry * 1.08, cx + rx, hy - 14);
+    ctx.bezierCurveTo(cx + rx * 0.96, hy + ry * 0.65, cx + rx * 0.45, hy + ry, cx, hy + ry);
+    ctx.bezierCurveTo(cx - rx * 0.45, hy + ry, cx - rx * 0.96, hy + ry * 0.65, cx - rx, hy - 14);
+    ctx.closePath();
+  };
+  traceHead();
   ctx.fill();
-  // Crisp soft cel crescent shadow on right/jaw side
-  ctx.save(); ctx.clip();
-  ctx.fillStyle = opts.panicFlush && opts.panicFlush > 0.3 ? "rgba(180,20,30,0.35)" : "rgba(70,84,128,0.14)";
+  // Crisp soft cel crescent shadow on right/jaw side (FIXED D1: re-trace head before stroke!)
+  ctx.save();
+  traceHead();
+  ctx.clip();
+  ctx.fillStyle = opts.panicFlush && opts.panicFlush > 0.3 ? "rgba(180,28,36,0.22)" : "rgba(70,84,128,0.14)";
   ctx.beginPath(); ctx.ellipse(cx + rx * 0.55, hy + ry * 0.35, rx * 0.9, ry * 1.05, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
+  traceHead();
   ctx.stroke();
 
   // Cheek blush oval (ref style!)

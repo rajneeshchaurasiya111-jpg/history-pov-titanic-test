@@ -73,6 +73,10 @@ const InnerScene: React.FC<{ sceneKey: SceneKey }> = ({ sceneKey }) => {
   scene.background = new THREE.Color(MOOD_BG[sceneKey.place]);
   scene.fog = new THREE.Fog(MOOD_BG[sceneKey.place], 8, 55);
 
+  // D3 FIX: Show ONLY the active set (prevents sky dome radius overlap & speeds render up!)
+  for (const key of Object.keys(world.sets.groups) as FullPlace[]) {
+    world.sets.groups[key].visible = key === sceneKey.place;
+  }
   // Animate real ocean waves, porthole waves & drifting cloud sky shaders!
   for (const m of world.sets.animatedOceans) {
     const sh = m.material as THREE.ShaderMaterial;
@@ -83,6 +87,7 @@ const InnerScene: React.FC<{ sceneKey: SceneKey }> = ({ sceneKey }) => {
     if (sh.uniforms?.uTime) sh.uniforms.uTime.value = t;
   }
   world.sets.cabinWire.visible = !!sceneKey.wireframe;
+  world.sets.spinCoin.visible = !!sceneKey.showCoin;
 
   useLayoutEffect(() => {
     const layer = world.charLayer;
@@ -129,8 +134,8 @@ const Popups: React.FC<{ sceneKey: SceneKey }> = ({ sceneKey }) => (
             fontSize: 38,
             fontWeight: 900,
             letterSpacing: "0.06em",
-            // BORDERLESS! Pure text + crisp drop glow shadow (ZERO fill box, ZERO border!)
-            textShadow: "0 3px 14px rgba(0,0,0,0.92), 0 0 18px rgba(0,229,255,0.45)",
+            // BORDERLESS! Pure text + razor-crisp dark halo shadow (ZERO fill box, ZERO border!)
+            textShadow: "0 2px 6px rgba(0,0,0,0.98), 0 0 12px rgba(0,0,0,0.92), 0 0 18px rgba(0,229,255,0.42)",
           }}
         >
           {p.text}

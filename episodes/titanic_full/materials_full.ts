@@ -180,7 +180,7 @@ export function darkRivetedIronMat(rx = 2, ry = 2, tint = "#3A4350"): THREE.Mesh
   });
 }
 
-export const dampDeckWoodMat = () => paintedWood({ base: "#6A4B34", width: 0.16, len: 1.9, metres: 1.6, grain: 1.4, variation: 0.11, seam: "#22150E", edge: 0.14, nails: true, rough: 0.58, relief: 1.5, seed: 14 });
+export const dampDeckWoodMat = () => paintedWood({ base: "#6A4B34", width: 0.16, len: 1.9, metres: 1.6, grain: 1.4, variation: 0.11, seam: "#22150E", edge: 0.14, nails: false, rough: 0.58, relief: 1.5, seed: 14 });
 export const mahoganyMat = () => paintedWood({ base: "#6B2E20", width: 0.18, len: 2.0, metres: 1.5, grain: 1.6, variation: 0.09, seam: "#2A120C", edge: 0.18, nails: false, rough: 0.28, relief: 0.8, seed: 42 });
 export const carvedWoodMat = () => paintedWood({ base: "#D4AA73", width: 0.09, len: 0, metres: 0.45, grain: 1.6, variation: 0.08, seam: "#9A6F3E", edge: 0.2, nails: false, rough: 0.72, relief: 0.5, seed: 88 });
 
@@ -264,11 +264,11 @@ export function chalkDiagramMat(): THREE.MeshStandardMaterial {
     // 6 flooded compartments red chalk vs 2 head-on cyan!
     g.strokeStyle = "#FF5858"; g.lineWidth = 5;
     for (let i = 0; i < 6; i++) { const x = 520 + i * 54; g.beginPath(); g.moveTo(x, 226); g.lineTo(x, 414); g.stroke(); }
-    g.fillStyle = "#FFFFFF"; g.font = "bold 42px monospace"; g.fillText("HEAD-ON: 2 COMP. → LIVE", 80, 120);
-    g.fillStyle = "#FF7878"; g.fillText("SCRAPE: 6 COMP. → SINK", 80, 540);
+    g.fillStyle = "#FFFFFF"; g.font = "bold 40px monospace"; g.fillText("HEAD-ON: 2 COMP. → LIVE", 130, 120);
+    g.fillStyle = "#FF7878"; g.fillText("SCRAPE: 6 COMP. → SINK", 130, 540);
     g.strokeStyle = "#00E5FF"; g.lineWidth = 5;
-    g.beginPath(); g.moveTo(150, 320); g.lineTo(380, 320); g.stroke();
-    g.fillStyle = "#00E5FF"; g.font = "bold 28px monospace"; g.fillText("CENTER TURBINE → RUDDER", 100, 285);
+    g.beginPath(); g.moveTo(180, 320); g.lineTo(440, 320); g.stroke();
+    g.fillStyle = "#00E5FF"; g.font = "bold 26px monospace"; g.fillText("CENTER TURBINE → RUDDER", 160, 285);
     return new THREE.MeshStandardMaterial({ map: mkTex(c, true), roughness: 0.45, metalness: 0.05 });
   });
 }

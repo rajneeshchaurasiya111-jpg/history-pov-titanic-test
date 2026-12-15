@@ -38,6 +38,7 @@ export interface SceneKey {
   roll?: number;
   dofPx?: number; // 0 = sharp wide, 4..8 = reference-style soft BG LensBlur on CU/OTS!
   wireframe?: boolean;
+  showCoin?: boolean;
   chars: SceneChar[];
   popups: PopupCallout[];
   subtitle: string;
@@ -48,8 +49,8 @@ export const KEY_SCENES: SceneKey[] = [
   // ==================== SHEET 1: ACT 1 & ACT 2 (S01–S16) ====================
   {
     id: "S01", sheet: 1, tSec: 8, label: "Museum Watch Macro", place: "museum",
-    pos: [-0.26, 1.56, 0.72], target: [0, 1.33, 0.05], fov: 38, dofPx: 4,
-    chars: [], popups: [{ text: "STOPPED 02:20 AM", x: 64, y: 26, dotX: 54, dotY: 46, color: "#00E5FF" }],
+    pos: [-0.26, 1.56, 0.72], target: [0, 1.36, 0.05], fov: 38, dofPx: 4,
+    chars: [], popups: [{ text: "STOPPED 02:20 AM", x: 66, y: 22, dotX: 54, dotY: 46, color: "#00E5FF" }],
     subtitle: "Staring at a rusted pocket watch recovered from the North Atlantic.",
   },
   {
@@ -71,7 +72,7 @@ export const KEY_SCENES: SceneKey[] = [
   {
     id: "S04", sheet: 1, tSec: 46, label: "April 14, 1912 Plate", place: "cabin",
     pos: [0.32, 1.26, -0.82], target: [0.68, 1.18, -2.14], fov: 36, dofPx: 3,
-    chars: [], popups: [{ text: "APRIL 14, 1912", x: 16, y: 24, dotX: 52, dotY: 44, color: "#FFD078" }],
+    chars: [], popups: [],
     subtitle: "The brass calendar plate bolted beside the washbasin reads April 14, 1912.",
   },
   {
@@ -88,9 +89,9 @@ export const KEY_SCENES: SceneKey[] = [
   },
   {
     id: "S07", sheet: 1, tSec: 88, label: "Notched Coin Flip ECU", place: "cabin",
-    pos: [-0.22, 1.44, 1.25], target: [-0.62, 1.38, 0.34], fov: 36, dofPx: 5,
-    chars: [{ id: "protagonist", x: -0.82, y: 0.0, z: -0.22, height: 1.52, expr: "calculating_smirk", handR: "point", prop: "coin" }],
-    popups: [{ text: "NOTCHED BRASS COIN", x: 60, y: 26, dotX: 46, dotY: 46, color: "#FFD078" }],
+    pos: [-0.26, 1.48, 1.05], target: [-0.58, 1.42, 0.24], fov: 36, dofPx: 5, showCoin: true,
+    chars: [{ id: "protagonist", x: -0.86, y: 0.0, z: -0.22, height: 1.52, expr: "calculating_smirk", handR: "point", prop: "coin" }],
+    popups: [{ text: "NOTCHED BRASS COIN", x: 60, y: 24, dotX: 51, dotY: 45, color: "#FFD078" }],
     subtitle: "You flip your crooked brass coin. Something inside your skull clicks open.",
   },
   {
@@ -112,14 +113,14 @@ export const KEY_SCENES: SceneKey[] = [
   },
   {
     id: "S10", sheet: 1, tSec: 162, label: "Steward Miller Clues", place: "corridor",
-    pos: [-0.15, 1.32, 0.65], target: [0.42, 1.24, -1.9], fov: 44, dofPx: 4, quoted: true,
+    pos: [-0.15, 1.18, 0.85], target: [0.42, 0.96, -1.9], fov: 48, dofPx: 4, quoted: true,
     chars: [
-      { id: "miller", x: 0.45, y: 0.0, z: -1.9, expr: "panic_sweat", panicFlush: 0.4, viseme: "tense", handR: "grip", prop: "baton_keys" },
+      { id: "miller", x: 0.45, y: 0.0, z: -1.9, expr: "panic_sweat", panicFlush: 0.35, viseme: "tense", handR: "grip", prop: "baton_keys" },
       { id: "protagonist", x: -0.78, y: 0.0, z: -0.5, expr: "calculating_smirk", handR: "point", prop: "none" },
     ],
     popups: [
-      { text: "SILVER POLISH CUFFS", x: 63, y: 40, color: "#00E5FF" },
-      { text: "SOUP LADLE IN BOOT", x: 63, y: 68, color: "#FF6868" },
+      { text: "SILVER POLISH CUFFS", x: 63, y: 38, color: "#00E5FF" },
+      { text: "SOUP LADLE IN BOOT", x: 63, y: 74, color: "#FF6868" },
     ],
     subtitle: "\"You didn't wipe the silver polish off your cuffs, Mr. Miller.\"",
   },
@@ -219,7 +220,7 @@ export const KEY_SCENES: SceneKey[] = [
     pos: [-0.2, 1.48, 3.1], target: [0.45, 1.15, -0.5], fov: 48, roll: -12,
     chars: [
       { id: "fur_man", x: -0.15, y: 0.03, z: -0.5, expr: "urgent_command", handR: "point" },
-      { id: "tommy", x: 0.78, y: -0.14, z: -0.15, expr: "shock_wide", panicFlush: 0.5, handR: "open_shock", handL: "open_shock" },
+      { id: "tommy", x: 0.78, y: -0.14, z: -0.15, expr: "shock_wide", panicFlush: 0.35, handR: "open_shock", handL: "open_shock" },
     ],
     popups: [], subtitle: "A massive man in a fur coat shoves past, knocking Tommy flat!",
   },
