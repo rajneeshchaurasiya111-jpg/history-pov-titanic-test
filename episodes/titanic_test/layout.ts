@@ -94,8 +94,8 @@ export function camLocal(frame: number): CamState {
       return { pos: lerp3([-1.62, 1.48, 0.12], [-1.46, 1.42, 0.04], u), target: [1.1, 1.1, -0.26], fov: 48, roll: 0 };
     case "B09": // Macro low-angle glide onto Tommy's wheeled wooden toy boat
       return { pos: lerp3([0.46, 0.76, 0.78], [0.68, 0.82, 0.56], u), target: [1.08, 0.69, 0.05], fov: 36, roll: mix(-2, 0, u) };
-    case "B10": // Tommy timid whisper 3/4 CU
-      return { pos: lerp3([0.12, 1.22, 0.88], [0.26, 1.18, 0.62], u), target: [1.08, 1.12, -0.28], fov: 40, roll: 0 };
+    case "B10": // Tommy timid whisper 3/4 CU (>1.6m / >19 deg crisp cut from B09 macro!)
+      return { pos: lerp3([-0.82, 1.32, 0.96], [-0.28, 1.20, 0.74], u), target: [1.08, 1.12, -0.28], fov: 40, roll: 0 };
     case "B11": // Tommy shy hopeful frontal low-angle push-in CU (>28 deg cut from B10!)
       return { pos: lerp3([0.92, 1.06, 0.56], [0.96, 1.08, 0.36], u), target: [1.1, 1.12, -0.28], fov: mix(42, 37, u), roll: 0 };
     case "B12": // Protagonist reaches for crooked notched brass coin

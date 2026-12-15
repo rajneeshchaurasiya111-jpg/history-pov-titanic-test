@@ -108,8 +108,8 @@ if (SHOTS[SHOTS.length - 1].b !== FRAMES - 1) uncovered++;
 assert(uncovered === 0, `R08 continuous beat coverage (uncovered=${uncovered})`);
 assert(maxBeatLen <= 180, `R08 max beat duration=${maxBeatLen}f (<= 180f / 6.0s)`);
 
-// Zero pure-black #000 backgrounds or fog
-const badMoods = Object.entries(MOODS).filter(([, md]) => new THREE.Color(md.bg).getHSL({ h: 0, s: 0, l: 0 }).l < 0.06);
+// Zero pure-black #000 backgrounds or fog (measure sRGB perceptual lightness >= 0.12)
+const badMoods = Object.entries(MOODS).filter(([, md]) => new THREE.Color(md.bg).getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace).l < 0.12);
 assert(badMoods.length === 0, `R06 no pure-black backgrounds (bad=${badMoods.length})`);
 
 // Expressive faces >= 6 each

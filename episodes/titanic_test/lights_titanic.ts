@@ -26,8 +26,8 @@ export interface TitanicMood {
 export const MOODS: Record<TitanicPlace, TitanicMood> = {
   /** Quiet 21st-century maritime museum: cool slate-blue hall + crisp vitrine spotlight contrast */
   museum: {
-    bg: "#182133",
-    fogColor: "#1D283E",
+    bg: "#222F4A",
+    fogColor: "#202C46",
     fogNear: 9,
     fogFar: 32,
     sunDir: [0.32, 0.88, 0.42],
@@ -44,7 +44,7 @@ export const MOODS: Record<TitanicPlace, TitanicMood> = {
   },
   /** Boiler Room 29-boiler rumble: fierce 2100K amber furnace glow with deep brown-navy shadows */
   boiler: {
-    bg: "#211618",
+    bg: "#331F1D",
     fogColor: "#2E1C1A",
     fogNear: 7,
     fogFar: 28,
@@ -62,8 +62,8 @@ export const MOODS: Record<TitanicPlace, TitanicMood> = {
   },
   /** G-Deck 3rd-class cabin: warm 2400K gimbal oil lantern vs icy 7500K porthole moonlight */
   cabin: {
-    bg: "#1B2336",
-    fogColor: "#232C42",
+    bg: "#222E47",
+    fogColor: "#1F2A42",
     fogNear: 4.5,
     fogFar: 18,
     sunDir: [-0.55, 0.58, 0.48],
@@ -80,8 +80,8 @@ export const MOODS: Record<TitanicPlace, TitanicMood> = {
   },
   /** 3D Titanic Blueprint Cutaway void: deep slate navy (never pure black!) + glowing cyan key */
   cutaway: {
-    bg: "#0E1A30",
-    fogColor: "#11223F",
+    bg: "#14284A",
+    fogColor: "#122340",
     fogNear: 14,
     fogFar: 46,
     sunDir: [0.45, 0.66, 0.62],
