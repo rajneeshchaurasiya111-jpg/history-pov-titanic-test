@@ -1,53 +1,36 @@
 ---
 name: history-pov-longform-kit
-description: End-to-end 16:9 widescreen (1920x1080) Long-Form Historical "What If" POV production studio and Remotion + Three.js 2D-card-in-3D-world engineering skill. Use whenever the user asks to brainstorm historical What-If POV topics, write 12-20 minute English scripts with ElevenLabs voice tags, design custom historical 2D characters and expressions, build textured 3D sets with cinematic lighting, generate 16:9 storyboard strips, or audit code/renders against STRICT_LONGFORM_CONTRACT.md.
+description: Full Blender 5.3 16:9 widescreen (1920x1080) Long-Form Historical "What If" POV production studio with bespoke Mastermind 2D character cards (jet-black #0A0A0D hands, #0D0D10 outline, swept-back hair), animated Ocean Modifier water, volumetric/HDRI storm clouds, borderless floating pop-up text, and 5 permanent active QA agents. Use whenever creating, planning, scripting, building, or auditing 12-20 min 16:9 Historical What-If POV videos against STRICT_LONGFORM_CONTRACT.md.
 ---
-# History POV Longform Kit
+# History POV Longform Kit (v3 — Full Blender 5.3 + 5 Active QA Agents)
 
-Complete creative, visual, and technical production system for building high-retention **16:9 Widescreen (1920x1080 / 4K, 30 fps) Long-Form Historical "What If" POV Thrillers** (12 to 20 minutes) using stylized 2D vector card characters inside detailed, textured Three.js 3D worlds rendered with Remotion.
+Complete production system for **16:9 Widescreen (`1920x1080`, `24/30 fps`, `12–20 min`) Historical "What If" POV Thrillers** built in **Full Blender 5.3 (`EEVEE Next` / `Cycles CPU + OIDN`)** with **bespoke 2D illustrated Mastermind character cards** acting inside real-lit PBR 3D worlds (real animated ocean waves, volumetric/HDRI drifting storm clouds, raytraced museum glass, Poly Haven CC0 textures).
 
-## When to Use
+## Mandatory Reference Map (Read Before Acting & Print `READ OK: <path>`)
+1. **Contract & Zero-Shortcut Rules (v3):** `strict_rules/STRICT_LONGFORM_CONTRACT.md`
+2. **Blender 5.3 Engine, Ocean, Clouds & Meta Exporter:** `references/blender_longform_pipeline.md`
+3. **Bespoke Mastermind Character Spec (Black Hands/Ink, Zero Pirate Rig):** `references/mastermind_character_spec.md`
+4. **Script, 5-Step Blueprint, Voice Tags & Audio Mix:** `references/longform_script_and_audio.md`
+5. **16:9 Camera Blocking, 4–6 s Visual Pacing & Storyboard Strip:** `references/camera_and_longform_pacing.md`
+6. **Known Bugs & Verified Fixes:** `references/known_errors.md`
+7. **5 Active QA Agents:** `checkers/agents/` (`run_all_agents.py`, `agent_geometry_clipping.py`, `agent_character_style.py`, `agent_hud_clutter.py`, `agent_environment_depth.py`, `agent_blind_critic.md`)
 
-- Brainstorming new Historical "What If" POV topics across the 4 sub-genre rotations.
-- Writing 12 to 20 minute English scripts using the 5-Step Master Blueprint and ElevenLabs voice tags.
-- Designing custom historical 2D card characters with era/class dress codes, 20+ facial expressions, and prop grip geometry.
-- Upgrading 3D sets with PBR surface textures, 3-point warm/cold lighting, Act-by-Act color scripts, atmospheric depth fog, and 3-layer parallax.
-- Generating scene-by-scene 16:9 storyboard strips and Remotion/Three.js scene files (`episodes/<name>/`).
-- Auditing scripts, sets, characters, camera cuts, audio mixes, or renders against `strict_rules/STRICT_LONGFORM_CONTRACT.md`.
+## Locked Standards (v3)
+- **Engine:** **Full Blender 5.3** (`EEVEE Next` for long-form dialogue/interiors; `Cycles CPU + OIDN 24–48 samples` for hero macro/ocean/cutaway plates), rendered on **GitHub Actions** (`max-parallel: 20`, `<= 25–30 min`/shard).
+- **Characters:** **ZERO pirate-kit reuse / ZERO cone-tuft hair spikes!** Pure jet-black hands **`#0A0A0D`**, pure jet-black outlines **`#0D0D10`**, bespoke sleek swept-back Mastermind hairstyle, `>= 20` drawn expressions, lip-sync ONLY on quoted lines.
+- **Pop-Up Typography:** **Borderless floating pop-up text ONLY** (thin `#00E5FF` leader line + glowing dot + crisp drop-shadow, **ZERO chunky filled boxes**, `<= 2` callouts/shot, clear of faces).
+- **Water, Sky & Hero Walls:** Real animated **`Ocean Modifier`** + foam, **HDRI / volumetric drifting clouds** (no flat moon discs!), and **3-map PBR (`albedo + normal/bump + roughness`)** on every hero close-up wall (e.g. museum watch wall).
+- **Clearances:** Hard minimum **`>= 5 cm`** (`>= 12 cm` target) head/hair/hat clearance from upper bunks, ceilings, pipes, and walls!
 
-## Mandatory Reference Map (Read Before Acting)
+## Automated QA Gate (MUST PASS BEFORE ANY BLENDER RENDER SHARDS!)
+```bash
+python3 checkers/agents/run_all_agents.py out/scene_meta.json --min-expressions 20
+```
+Followed by **Agent 5 Blind Critic** (`checkers/agents/agent_blind_critic.md`) pixel-by-pixel inspection of Character Sheet, Props Sheet, 16:9 Contact Sheet, and full-res `1920x1080` MP4 frames.
 
-Always read the specific reference file for the active step and print `READ OK: <path>` before writing scripts, storyboards, or code:
-
-1. **Contract & Zero-Shortcut Rules:** `strict_rules/STRICT_LONGFORM_CONTRACT.md`
-2. **Script, 5-Step Blueprint, Voice Tags & Audio Mix:** `references/longform_script_and_audio.md`
-3. **Environment Textures, Lighting, Color Script & Compositing:** `references/visual_detail_and_lighting.md`
-4. **Custom Historical Characters, Era Rules & Expressions:** `references/custom_characters_and_expressions.md`
-5. **16:9 Camera Blocking, 4-6s Visual Pacing & Storyboard Strip:** `references/camera_and_longform_pacing.md`
-
-## Core Channel Identity & Locked Niche
-
-- **Locked Niche:** Historical "What If" & Second-Person POV Thrillers ("What If You Survived [Historical Event/Era] With [Unfair Advantage]?").
-- **Sub-Genre Rotation (Every 4 Episodes):**
-  1. Survival / Escape Thriller (e.g., *What If You Woke Up on the Titanic With Infinite IQ?*)
-  2. War / Tactical Strategy (e.g., *What If You Commanded 300 Spartans With Modern Tactics?*)
-  3. Mystery / Undercover Investigation (e.g., *What If You Were a Detective in Victorian London With Modern Forensics?*)
-  4. Moral Dilemma / Emotional Drama (e.g., *What If You Were Trapped in Pompeii 1 Hour Before It Erupted?*)
-- **Recurring Channel Easter Egg:** A crooked brass coin with a filed notch on its edge carried across every episode.
-- **Shorts-to-Long Dual Growth:** Every 12 to 15 minute script is structured into 4 clear Acts (3 to 4 minutes each) that can be exported individually as teaser chapters or combined into the flagship 16:9 long-form feature.
-
-## Non-Negotiable Production Standards
-
-1. **Zero Shortcuts:** Never build flat untextured walls, never place literal signboard labels on rooms (show location via props and architecture), never leave 2D characters floating without ground contact shadows and directional rim light, and never hold a static camera longer than 6 seconds.
-2. **Preserve `kit/` Integrity:** Work inside a project working copy (`episodes/<name>/` at the same folder depth as `examples/pirate_ship/` so `../../kit/` imports stay valid). Never modify `kit/` without explicit user approval.
-3. **The 4 User Approval Gates:** Stop and obtain explicit user approval at:
-   - **Stop 1 - Topic & Hook:** Verified historical event, unfair advantage, anchor object, and emotional companion/stakes.
-   - **Stop 2 - Full Script + Voice Tags:** Complete 12-15 min second-person script verified via `wc -w`, clean voice script, and ElevenLabs tagged script.
-   - **Stop 3 - 16:9 Set & Lighting Stills:** One `960x540` preview still + one `1920x1080` full-detail set still per major location before animating.
-   - **Stop 4 - Final Master Video:** `episodes/<name>/<name>_en_1080.mp4` + 3-line PASS/FAIL audit summary (`checks.ts`, `flaw_scan.py`, `cam_dump.cjs`, `ebur128`).
-
-## Gotchas
-
-- **Do Not Apply 60s Shorts Word Limits to Long-Form:** Long-form episodes target 1,950 to 2,400 words (13 to 16 minutes at ~145 WPM), NOT 205-235 words.
-- **Audio Mixing Default Trap:** When calling `audio/sound.py`, always pass `--music-lu 20 --duck-db 8` explicitly; the default music level is too loud for narrative dialogue.
-- **NoCaptions Master Rule:** Always render a silent `NoCaptions` master first and run `flaw_scan.py` on it before burning subtitles or muxing audio via `ffmpeg -c:v copy`.
+## 5 Hard User Approval Stops
+1. **Stop 1:** Topic, hook, historical premise, anchor object (crooked V-notched brass coin).
+2. **Stop 2:** `research_brief.json` (2-source facts) + dual script (`voice_en.txt` `1,950–2,400 w` + `voice_en_directed.txt`).
+3. **Stop 3:** `run_all_agents.py PASS` + Blender Character Sheet + Props Sheet + 16:9 Contact Sheet + Agent 5 Blind Critic sign-off.
+4. **Stop 4:** Act 1 moving test (`300–600 f`) proving ocean/cloud motion, lip-sync, borderless pop-up text, camera pacing (`<= 180 f`).
+5. **Stop 5:** Final `1080p` MP4 + Thumbnail + `flaw_scan.py` (`384x216`) + `ebur128` (`-14.0 LUFS`, `alimiter=level=0`) + `freezedetect`. Never publish automatically.

@@ -62,3 +62,15 @@ Purpose: every row came from a real failure; read it when setting up a project a
 | The end does not close the loop | the last shot was planned without looking at f0 | last row of the sheet = same subject, centre, size and speed as f0 |
 | Fixing what no longer failed | outdated review list | confirm the fault is still there before touching it |
 | Effort spent on reading | whole guides, logs or images | grep sections, `tail` logs, look at ~800 px sheets and full-res crops |
+
+## Long-Form v1–v3 Titanic Audit & Blender 5.3 Upgrade (2026-12-15)
+| Symptom | Cause | Fix |
+|---|---|---|
+| Protagonist's hair spikes pierce upper bunk rail & Tommy's flat-cap grazes bunk underside | No head/hair/hat vs solid furniture AABB collision checker existed | Run `checkers/agents/agent_geometry_clipping.py` (`>= 5 cm` hard gap, `>= 12 cm` target) + set upper bunk rail `>= 1.68 m` & cabin ceiling `2.65–2.80 m` |
+| Character reads like recycled pirate kit with brownish hands & plum outline | Reused `kit/character/build.ts` bean/cone-tuft hair + hardcoded `INK="#321D26"` & `HAND_INK="#2E1415"` | Enforce **Agent 2 `agent_character_style.py`**: bespoke Mastermind swept-back hairstyle (no cone tufts!), **jet-black hands `#0A0A0D`**, **jet-black outline `#0D0D10`**, `>= 20` drawn expressions |
+| Boxy filled dark HUD rectangles clutter shots & overlap faces | `hudCardMat` drew solid filled boxes with `5 px` borders | Enforce **Agent 3 `agent_hud_clutter.py`**: ZERO box fill/borders — borderless floating pop-up text + thin leader line (`<= 2` callouts/shot, clear of head boxes) |
+| Flat blue wall behind museum pocket watch (`B01`), static blue circle & flat white moon disc in porthole | Flat untextured `MeshStandardMaterial` wall & fake 2D porthole disc | Switch to **Full Blender 5.3** (`references/blender_longform_pipeline.md`) + **Agent 4 `agent_environment_depth.py`**: 3-map PBR (`albedo+normal+roughness`) on all hero walls, animated `Ocean Modifier` + foam, HDRI/volumetric drifting clouds |
+| `npm run typecheck` fails immediately on untouched zip | Shipped stub `episodes/ep01_titanic/` imported `ThreeCanvas` from `@react-three/fiber` (wrong package) | Exclude broken legacy stub from `tsconfig.json`; never use `ep01_titanic/` as template |
+| `scanRing` rotates vertically straight across cutaway camera (`B15`) | Applied `.rotation.z` to a torus already rotated by `.rotateX(Math.PI/2)` | Rotate horizontal ring via `.rotation.y` |
+| `flaw_scan.py` distorts `16:9` frames | Hardcoded `216x384` vertical analysis grid | Auto-detect `384x216` (landscape) vs `216x384` (portrait) from `probe_size()` |
+| `CharacterSheet` expression rows clipped behind crop masks & labels | Added `spineLen (1.28)` instead of `chin (1.08) + 0.455 = 1.535 D` to `hips_y` | Derive bust/mask/label Y strictly from `head_D = hips_D + 1.535` |
