@@ -1,0 +1,326 @@
+name: Titanic Full v4 — 20-Runner Hybrid Studio (Stills / 73x10s Patch Render)
+
+on:
+  push:
+    paths:
+      - 'episodes/titanic_full/**'
+      - '.github/workflows/titanic-full-v4.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Execution mode'
+        type: choice
+        default: 'stills'
+        options:
+          - stills
+          - render_all
+          - patch_chunks
+          - stitch_only
+      only_chunks:
+        description: 'Comma-separated 10s chunk indices for patch_chunks (e.g. 0,14,27)'
+        type: string
+        default: ''
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Cache node_modules & Remotion Chromium
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/remotion
+          key: remotion-node22-${{ hashFiles('package-lock.json') }}
+      - name: Install deps & ensure Chromium headless shell
+        run: |
+          if [ ! -d node_modules/remotion ]; then
+            npm install --legacy-peer-deps
+          fi
+          npx remotion browser ensure
+      - name: Typecheck + 5/5 Automated QA Agents Gate + py_compile flaw_scan
+        shell: bash -eo pipefail {0}
+        run: |
+          mkdir -p qa_full
+          python3 -m py_compile checkers/flaw_scan.py
+          npm run typecheck
+          node episodes/titanic_full/generate_scene_meta.mjs
+          python3 checkers/agents/run_all_agents.py out/scene_meta.json --min-expressions 20 | tee qa_full/agents_report.txt
+          cp out/scene_meta.json qa_full/scene_meta.json
+      - name: Bundle titanic_full once for all 20 parallel runners
+        run: |
+          npx remotion bundle episodes/titanic_full/index.ts --out-dir bundle_full --log=error
+          ls -lh bundle_full/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa-full-v4
+          path: qa_full/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-full-v4
+          path: bundle_full/
+          retention-days: 1
+
+  # ==================== MODE: STILLS (2 COMPACT 4x4 CONTACT SHEETS + CHARACTER SHEET + 5 HERO 1080p) ====================
+  render-stills:
+    needs: prepare
+    if: ${{ github.event_name == 'push' || inputs.mode == 'stills' || inputs.mode == '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job_id: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/remotion
+          key: remotion-node22-${{ hashFiles('package-lock.json') }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle-full-v4
+          path: bundle_full
+      - name: Render assigned sheet / scene stills (job ${{ matrix.job_id }})
+        shell: bash -eo pipefail {0}
+        run: |
+          if [ ! -d node_modules/remotion ]; then
+            npm install --legacy-peer-deps
+          fi
+          mkdir -p out_shard
+          python3 - <<'PY'
+          import json, subprocess, time
+
+          jid = int("${{ matrix.job_id }}")
+          t0 = time.time()
+
+          def render_scene(idx, out_path, scale=0.5):
+              props = json.dumps({"captions": False, "sceneIndex": idx})
+              ts = time.time()
+              subprocess.run([
+                  "npx", "remotion", "still", "bundle_full", "TitanicFullNoCap",
+                  out_path, f"--props={props}", "--frame=0",
+                  f"--scale={scale}", "--gl=swangle", "--timeout=180000", "--log=error"
+              ], check=True)
+              print(f"S{idx+1:02d} scale={scale} done in {time.time()-ts:.1f}s -> {out_path}")
+
+          if jid == 0:
+              subprocess.run([
+                  "npx", "remotion", "still", "bundle_full", "CharacterSheetV4",
+                  "out_shard/character_sheet_v4.png",
+                  "--frame=0", "--scale=1.0", "--gl=swangle", "--timeout=180000", "--log=error"
+              ], check=True)
+              print(f"CharacterSheetV4 1080p done in {time.time()-t0:.1f}s")
+          elif 1 <= jid <= 16:
+              a = jid - 1          # Sheet 1: S01..S16 (idx 0..15)
+              b = jid - 1 + 16     # Sheet 2: S17..S32 (idx 16..31)
+              render_scene(a, f"out_shard/S{a+1:02d}_540.png", 0.5)
+              render_scene(b, f"out_shard/S{b+1:02d}_540.png", 0.5)
+          elif jid == 17:
+              render_scene(0, "out_shard/hero_S01_watch_1080.png", 1.0)
+              render_scene(2, "out_shard/hero_S03_cabin_1080.png", 1.0)
+          elif jid == 18:
+              render_scene(7, "out_shard/hero_S08_iqscan_1080.png", 1.0)
+              render_scene(9, "out_shard/hero_S10_miller_1080.png", 1.0)
+          elif jid == 19:
+              render_scene(10, "out_shard/hero_S11_boatdeck_1080.png", 1.0)
+              render_scene(30, "out_shard/hero_S31_carpathia_1080.png", 1.0)
+          print(f"Job {jid} total: {time.time()-t0:.1f}s")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-still-shard-${{ matrix.job_id }}
+          path: out_shard/
+          retention-days: 2
+
+  stitch-sheets:
+    needs: [prepare, render-stills]
+    if: ${{ github.event_name == 'push' || inputs.mode == 'stills' || inputs.mode == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - name: Stitch 2 compact 4x4 16:9 contact sheets + CIELAB report
+        shell: bash -eo pipefail {0}
+        run: |
+          python3 -m pip install --quiet numpy pillow opencv-python-headless
+          mkdir -p final_sheets
+          cp dl/qa-full-v4/* final_sheets/
+          python3 - <<'PY'
+          import glob, json, os, re, shutil, textwrap
+          from PIL import Image, ImageDraw
+          import numpy as np, cv2
+
+          tl_src = open("episodes/titanic_full/timeline_full.ts", encoding="utf-8").read()
+          scenes = []
+          for m in re.finditer(r'id:\s*"(S\d+)",\s*sheet:\s*([12]),\s*tSec:\s*([\d.]+),\s*label:\s*"([^"]+)"', tl_src):
+              scenes.append((m.group(1), int(m.group(2)), float(m.group(3)), m.group(4)))
+
+          # Grab subtitle per scene
+          subs = re.findall(r'subtitle:\s*"((?:\\.|[^"\\])*)"', tl_src)
+
+          found = {}
+          for p in glob.glob("dl/full-still-shard-*/*.*"):
+              fn = os.path.basename(p)
+              found[fn] = p
+              if fn.startswith(("character_sheet", "hero_")):
+                  shutil.copy2(p, f"final_sheets/{fn}")
+
+          lab_lines = []
+          for sid, sh, ts, lbl in scenes:
+              p = found.get(f"{sid}_540.png")
+              if not p:
+                  lab_lines.append(f"{sid} t={ts:5.1f}s {lbl:25s} | MISSING")
+                  continue
+              bgr = cv2.imread(p)
+              lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB).astype(np.float32)
+              L = lab[:, :, 0] * (100.0 / 255.0)
+              blk = float((L < 5.0).mean() * 100.0)
+              ln = f"{sid} t={ts:5.1f}s {lbl:25s} | L50={np.percentile(L,50):4.1f} L90={np.percentile(L,90):4.1f} blk(<5)={blk:4.1f}%"
+              print(ln)
+              lab_lines.append(ln)
+          open("final_sheets/cielab_titanic_full.txt", "w").write("\n".join(lab_lines) + "\n")
+
+          def make_sheet(sheet_num, title, out_name):
+              items = [(i, s) for i, s in enumerate(scenes) if s[1] == sheet_num]
+              cols, rows, tw, th, hdr, ftr, pad, top = 4, 4, 480, 270, 26, 36, 12, 54
+              sw = cols * (tw + pad) + pad
+              sh = top + rows * (th + hdr + ftr + pad) + pad
+              img = Image.new("RGB", (sw, sh), (12, 19, 34))
+              d = ImageDraw.Draw(img)
+              d.text((18, 16), title, fill=(235, 246, 255))
+              for pos, (gidx, (sid, _, ts, lbl)) in enumerate(items):
+                  r, c = divmod(pos, cols)
+                  x0 = pad + c * (tw + pad)
+                  y0 = top + pad + r * (th + hdr + ftr + pad)
+                  d.rectangle([x0, y0, x0 + tw, y0 + hdr + th + ftr], fill=(20, 30, 50), outline=(0, 200, 235), width=1)
+                  mm, ss = divmod(int(ts), 60)
+                  d.text((x0 + 8, y0 + 6), f"{sid} | {mm:02d}:{ss:02d} | {lbl}", fill=(0, 229, 255))
+                  p = found.get(f"{sid}_540.png")
+                  if p:
+                      tile = Image.open(p).convert("RGB").resize((tw, th), Image.Resampling.LANCZOS)
+                      img.paste(tile, (x0, y0 + hdr))
+                  else:
+                      d.text((x0 + 180, y0 + hdr + 125), "MISSING", fill=(255, 80, 80))
+                  cap = subs[gidx].replace('\\"', '"') if gidx < len(subs) else ""
+                  for li, line in enumerate(textwrap.wrap(cap, width=54)[:2]):
+                      d.text((x0 + 8, y0 + hdr + th + 5 + li * 14), line, fill=(218, 232, 248))
+              img.save(out_name, quality=92)
+              print(f"Saved {out_name} ({sw}x{sh})")
+
+          make_sheet(
+              1,
+              "RMS TITANIC v4 HYBRID STUDIO — SHEET 1: ACT 1 & ACT 2 (S01-S16 | 00:08 - 06:10 | 3-MAP PBR, DOF, BORDERLESS POPUPS)",
+              "final_sheets/contact_sheet_act1_2_v4.jpg"
+          )
+          make_sheet(
+              2,
+              "RMS TITANIC v4 HYBRID STUDIO — SHEET 2: ACT 3 & ACT 4 (S17-S32 | 06:45 - 12:00 | FLOOD, FUNNEL, OCEAN, CARPATHIA)",
+              "final_sheets/contact_sheet_act3_4_v4.jpg"
+          )
+          PY
+          ls -lh final_sheets/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: titanic-full-stills-v4
+          path: final_sheets/
+          retention-days: 7
+
+  # ==================== MODE: RENDER_ALL / PATCH_CHUNKS (73 x 10s SILENT CHUNKS, 20 PARALLEL) ====================
+  plan-chunks:
+    needs: prepare
+    if: ${{ inputs.mode == 'render_all' || inputs.mode == 'patch_chunks' }}
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.mk.outputs.chunks }}
+    steps:
+      - id: mk
+        run: |
+          if [ "${{ inputs.mode }}" = "patch_chunks" ] && [ -n "${{ inputs.only_chunks }}" ]; then
+            JSON=$(python3 -c 'import json; print(json.dumps([int(x.strip()) for x in "${{ inputs.only_chunks }}".split(",") if x.strip() != ""]))')
+          else
+            JSON=$(python3 -c 'import json; print(json.dumps(list(range(73))))')
+          fi
+          echo "chunks=$JSON" >> $GITHUB_OUTPUT
+          echo "Planned chunks: $JSON"
+
+  render-chunks:
+    needs: [prepare, plan-chunks]
+    if: ${{ inputs.mode == 'render_all' || inputs.mode == 'patch_chunks' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJson(needs.plan-chunks.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/remotion
+          key: remotion-node22-${{ hashFiles('package-lock.json') }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle-full-v4
+          path: bundle_full
+      - name: Render 10s silent chunk ${{ matrix.chunk }}
+        run: |
+          if [ ! -d node_modules/remotion ]; then
+            npm install --legacy-peer-deps
+          fi
+          mkdir -p chunk_out
+          CID=${{ matrix.chunk }}
+          A=$((CID * 300))
+          B=$((A + 299))
+          if [ "$B" -gt 21773 ]; then B=21773; fi
+          OUT=$(printf "chunk_out/chunk_%03d.mp4" "$CID")
+          npx remotion render bundle_full TitanicFullNoCap "$OUT" \
+            --frames="${A}-${B}" --codec=h264 --crf=18 --muted \
+            --gl=swangle --concurrency=2 --timeout=300000 --log=error
+          ls -lh "$OUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: titanic-full-chunk-${{ matrix.chunk }}
+          path: chunk_out/
+          retention-days: 14
+
+  stitch-video:
+    needs: render-chunks
+    if: ${{ !cancelled() && (inputs.mode == 'render_all' || inputs.mode == 'stitch_only') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: titanic-full-chunk-*
+          path: dl_chunks
+          merge-multiple: true
+      - name: Lossless ffmpeg concat (-c copy)
+        run: |
+          ls -1 dl_chunks/chunk_*.mp4 | sort | awk '{print "file \x27"$0"\x27"}' > list.txt
+          wc -l list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy titanic_full_silent_1080p.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 titanic_full_silent_1080p.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: titanic-full-silent-master
+          path: titanic_full_silent_1080p.mp4
+          retention-days: 14

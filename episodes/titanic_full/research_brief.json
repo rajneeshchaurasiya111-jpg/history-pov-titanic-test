@@ -1,0 +1,29 @@
+{
+  "episode_id": "titanic_full",
+  "title": "What If You Woke Up on the Titanic With Infinite IQ? (12:06 Feature)",
+  "format": {
+    "aspect": "16:9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "audio_files": ["odds1.mp3 (297.48s)", "odds2.mp3 (141.48s)", "odds3.mp3 (286.85s)"],
+    "duration_sec": 725.81,
+    "total_frames": 21774,
+    "chunks_10s": 73
+  },
+  "historical_sources": [
+    "Harland & Wolff 1911 General Arrangement Plans (882 ft 9 in, 16 watertight compartments, E-Deck bulkhead tops, triple-screw wing/center turbine layout)",
+    "British Wreck Commissioner's Inquiry 1912 (29 Scotch boilers, 2,224 aboard, David Blair crow's nest binocular key, 11:40 PM collision, 2:18/2:20 AM breakup)",
+    "V&A Edwardian Working-Class & Maritime Dress Archive (1912 steerage heavy wool, tweed flat-caps, White Star steward navy double-breasted coats, RNR gold-braid greatcoats)",
+    "Ellis Island Immigrant Photo Archive 1910-1914 (8-year-old boy oversized hand-me-down knitwear, wool shorts, stockings, boots)"
+  ],
+  "cast": {
+    "protagonist": { "age": 19, "role": "Steerage Mastermind", "outline_hex": "#0D0D10", "hand_hex": "#0A0A0D", "hair_style": "swept_back_mastermind_layered" },
+    "tommy": { "age": 8, "role": "Immigrant Child (0.72x)", "outline_hex": "#0D0D10", "hand_hex": "#0A0A0D", "hair_style": "short_tousled_under_flatcap" },
+    "miller": { "age": 42, "role": "White Star Steward (1.08x)", "details": "chalky silver polish cuffs, bulging left boot (soup ladle), pink Southampton pawnshop receipt" },
+    "smith": { "age": 62, "role": "Captain Edward Smith (1.03x)", "details": "RNR gold-braid greatcoat, white beard, peaked cap" },
+    "murdoch": { "age": 39, "role": "First Officer William Murdoch (1.02x)", "details": "navy greatcoat, gold stripes, dark mustache" },
+    "lightoller": { "age": 38, "role": "Second Officer Charles Lightoller (1.01x)", "details": "navy greatcoat, sneering brows, peaked cap" },
+    "lowe": { "age": 29, "role": "Fifth Officer Harold Lowe (1.02x)", "details": "wool peacoat, rescue lantern, Lifeboat 14" }
+  }
+}
